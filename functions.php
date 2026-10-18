@@ -294,3 +294,20 @@ function club100_archive_robots( $robots ) {
 }
 
 add_filter( 'wp_robots', 'club100_archive_robots' );
+/** Club100 Self trial marketing visibility — browser-side only, never an entitlement. */
+function club100_enqueue_self_trial_offer() {
+    if ( ! is_front_page() && ! is_page( 'ways-to-train' ) ) {
+        return;
+    }
+    $base = get_template_directory();
+    $uri  = get_template_directory_uri();
+    $css  = '/assets/css/self-trial-offer.css';
+    $js   = '/assets/js/self-trial-offer.js';
+    wp_enqueue_style('club100-self-trial-offer', $uri . $css, array('club100-global'), filemtime($base . $css));
+    wp_enqueue_script('club100-self-trial-offer', $uri . $js, array(), filemtime($base . $js), true);
+    wp_add_inline_script('club100-self-trial-offer', 'window.club100TrialOfferConfig = ' . wp_json_encode(array(
+        'isHome' => is_front_page(),
+        'pwaUrl' => 'https://app.club100.fit/register?next=%2Ffree-assessment',
+    )) . ';', 'before');
+}
+add_action('wp_enqueue_scripts', 'club100_enqueue_self_trial_offer');
