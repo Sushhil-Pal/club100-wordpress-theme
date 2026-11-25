@@ -1,0 +1,102 @@
+<?php
+/** Shared navigation and specialised program directory. */
+if (!defined('ABSPATH')) exit;
+
+function c100_specialised_pages($women = false) {
+    $parent = get_page_by_path('wellness');
+    if (!$parent || $parent->post_status !== 'publish') return [];
+    $args = ['post_type'=>'page','post_parent'=>$parent->ID,'post_status'=>'publish','posts_per_page'=>-1,'orderby'=>['menu_order'=>'ASC','title'=>'ASC'],'no_found_rows'=>true];
+    if ($women) $args['meta_query'] = [['key'=>'c100_womens_care','value'=>'1']];
+    return get_posts($args);
+}
+function c100_nav_link($label, $url) {
+    return '<a href="'.esc_url($url).'">'.esc_html($label).'</a>';
+}
+function c100_nav_group($label, $links) {
+    $out = '<details class="c100-nav-group"><summary>'.esc_html($label).'<span aria-hidden="true" class="c100-nav-chevron"></span></summary><ul class="c100-nav-dropdown">';
+    foreach ($links as $link) $out .= '<li>'.c100_nav_link($link[0], $link[1]).'</li>';
+    return $out.'</ul></details>';
+}
+function c100_primary_navigation() {
+    $fitness = [];
+    foreach (['Everyday Fitness'=>'general-fitness','Weight Management'=>'weight-management','Active 50+'=>'active-50','Sports Fitness'=>'sports-fitness','Performance Training'=>'performance-training'] as $label=>$slug) {
+        $fitness[] = [$label, add_query_arg('program',$slug,home_url('/ways-to-train/'))];
+    }
+    $wellness = [];
+    foreach (c100_specialised_pages() as $page) $wellness[] = [$page->post_title,get_permalink($page)];
+    $wellness[] = ['Explore All Specialised Programs',home_url('/wellness/')];
+    $expert = [];
+    foreach (['Personal Yoga'=>'yoga','Dietitian Consultation'=>'nutrition','Personal Fitness Training'=>'fitness-coach','Face Yoga Session'=>'face-yoga'] as $label=>$anchor) $expert[] = [$label,home_url('/book-an-expert/#'.$anchor)];
+    $expert[] = ['Explore All Experts',home_url('/book-an-expert/')];
+    return '<div class="c100-nav-wrap"><button type="button" class="c100-nav-toggle" aria-controls="c100-primary-menu" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button><nav id="c100-primary-menu" class="c100-primary-menu" aria-label="Primary navigation">'.c100_nav_group('Fitness',$fitness).c100_nav_group('Specialised Programs',$wellness).c100_nav_link("Women's Care",home_url('/womens-care/')).c100_nav_group('Book an Expert',$expert).'<a class="c100-nav-mobile-cta" href="'.esc_url(home_url('/#club100-programs')).'">Get Started</a></nav></div>';
+}
+add_shortcode('c100_primary_navigation','c100_primary_navigation');
+
+function c100_program_image($page) {
+    if (has_post_thumbnail($page->ID)) return get_the_post_thumbnail($page->ID, 'medium_large', ['class'=>'c100-directory-image','loading'=>'lazy','decoding'=>'async','alt'=>'']);
+    $slug = sanitize_file_name($page->post_name);
+    $relative = '/assets/images/wellness/'.$slug.'.webp';
+    if (!is_file(get_template_directory().$relative)) return '';
+    return '<img class="c100-directory-image" src="'.esc_url(get_template_directory_uri().$relative).'" width="720" height="480" loading="lazy" decoding="async" alt="">';
+}
+function c100_program_cards($women=false, $heading='h2') {
+    $pages = c100_specialised_pages($women);
+    $heading = $heading === 'h3' ? 'h3' : 'h2';
+    $out = '<div class="c100-directory-grid c100-visual-directory">';
+    foreach ($pages as $page) {
+        $desc = get_post_meta($page->ID,'c100_program_summary',true);
+        $image = c100_program_image($page);
+        $out .= '<a class="c100-directory-card c100-visual-card" href="'.esc_url(get_permalink($page)).'">'.($image ?: '<div class="c100-directory-placeholder" aria-hidden="true">Club100</div>').'<div class="c100-directory-content"><p class="c100-program-status">Upcoming program</p><'.$heading.'>'.esc_html($page->post_title).'</'.$heading.'><p class="c100-directory-description">'.esc_html($desc ?: 'Explore this specialised program.').'</p><span class="c100-directory-cta">Explore program &rarr;</span></div></a>';
+    }
+    if (!$pages) $out .= '<p>Specialised programs are being prepared. Please check back for updates.</p>';
+    return $out.'</div>';
+}
+function c100_directory_shortcode($atts) {
+    $atts = shortcode_atts(['women'=>'0','heading'=>'h2'],$atts);
+    return c100_program_cards($atts['women']==='1', $atts['heading']);
+}
+add_shortcode('c100_program_directory','c100_directory_shortcode');
+function c100_program_detail() {
+    $id = get_queried_object_id();
+    $post = get_post($id);
+    $parent = get_page_by_path('wellness');
+    if (!$post || !$parent || (int)$post->post_parent !== (int)$parent->ID) return '';
+    $summary = get_post_meta($id,'c100_program_summary',true);
+    $audience = get_post_meta($id,'c100_program_audience',true);
+    $topics = get_post_meta($id,'c100_program_topics',true);
+    $note = get_post_meta($id,'c100_program_note',true);
+    ob_start(); ?>
+    <section class="c100-detail-intro"><p class="club100-eyebrow">CLUB100 SPECIALISED PROGRAMS</p><h1><?php echo esc_html(get_the_title($id)); ?></h1><p><?php echo esc_html($summary); ?></p><p class="c100-program-status">Coming soon · Online from home</p></section>
+    <section class="c100-detail-body"><h2>Who is this program for?</h2><p><?php echo esc_html($audience); ?></p><h2>Planned areas of focus</h2><ul><?php foreach (preg_split('/\r?\n/',(string)$topics,-1,PREG_SPLIT_NO_EMPTY) as $topic): ?><li><?php echo esc_html($topic); ?></li><?php endforeach; ?></ul>
+    <?php if ($note): ?><p class="c100-program-note"><?php echo esc_html($note); ?></p><?php endif; ?>
+    <h2>Program availability</h2><p>Duration, session schedule, expert details and pricing will be announced before enrolment opens. Online booking is not yet available.</p><a class="c100-directory-button" href="<?php echo esc_url(home_url('/wellness/')); ?>">Explore All Specialised Programs</a></section>
+    <?php return ob_get_clean();
+}
+add_shortcode('c100_program_detail','c100_program_detail');
+
+add_action('template_redirect',function(){
+    $path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '',PHP_URL_PATH);
+    $old = wp_parse_url(home_url('/for-women/'),PHP_URL_PATH);
+    if (untrailingslashit((string)$path) === untrailingslashit((string)$old) && ($page=get_page_by_path('womens-care')) && $page->post_status==='publish') {
+        wp_safe_redirect(get_permalink($page),301); exit;
+    }
+}, 1);
+add_action('wp_enqueue_scripts',function(){
+    $base=get_template_directory(); $uri=get_template_directory_uri();
+    wp_enqueue_style('c100-program-directory',$uri.'/assets/css/program-directory.css',['club100-global'],filemtime($base.'/assets/css/program-directory.css'));
+    wp_enqueue_script('c100-program-directory',$uri.'/assets/js/program-directory.js',[],filemtime($base.'/assets/js/program-directory.js'),true);
+});
+
+// Phase 5B: render the directory at request time, without shortcode parsing.
+add_action('init', function () {
+    register_block_type('club100/program-directory', [
+        'api_version' => 3,
+        'attributes' => [
+            'women' => ['type' => 'boolean', 'default' => false],
+            'heading' => ['type' => 'string', 'default' => 'h2'],
+        ],
+        'render_callback' => function ($attributes) {
+            return c100_program_cards(!empty($attributes['women']), $attributes['heading'] ?? 'h2');
+        },
+    ]);
+});

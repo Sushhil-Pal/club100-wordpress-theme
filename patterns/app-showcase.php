@@ -22,11 +22,11 @@
 				</p>
 
 				<h2 class="club100-section-title">
-					Your Training. Your Progress. Always With You.
+					Your Fitness. Your Wellness. All in One App.
 				</h2>
 
 				<p class="club100-section-intro">
-					Club100 is more than a workout program. Your app keeps your sessions, program and progress connected in one place throughout your fitness journey.
+					Access guided workouts and live sessions from home, according to your membership. Keep your fitness journey connected in one place.
 				</p>
 
 				<div class="club100-app-benefits">
@@ -66,10 +66,10 @@
 						<span>03</span>
 
 						<div>
-							<h3>Stay Consistent</h3>
+							<h3>Manage Your Membership</h3>
 
 							<p>
-								Track your program, sessions and attendance so you always know where you stand.
+								View your membership and manage payments in the Club100 app.
 							</p>
 						</div>
 

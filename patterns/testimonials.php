@@ -17,18 +17,18 @@
 		<div class="wp-block-group club100-center">
 
 			<!-- wp:paragraph {"className":"club100-eyebrow"} -->
-			<p class="club100-eyebrow">REAL PEOPLE. REAL PARTICIPATION.</p>
+			<p class="club100-eyebrow">FITNESS FOR EVERYDAY LIFE</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:heading {"level":2,"className":"club100-section-title"} -->
 			<h2 class="wp-block-heading club100-section-title">
-				Fitness Designed for Real Life
+				Fitness That Fits Real Life
 			</h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"className":"club100-section-intro"} -->
 			<p class="club100-section-intro">
-				Club100 is built around real people, real communities and consistent participation — not perfect athletes.
+				Fitness is not about being a perfect athlete. It’s about becoming stronger, healthier and more active — one day at a time.
 			</p>
 			<!-- /wp:paragraph -->
 
@@ -43,10 +43,12 @@
 			<div class="club100-testimonials-image">
 
 				<img
-					src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/community-session.jpg' ); ?>"
-					alt="Club100 community fitness session"
+					src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/home-fitness-lifestyle.webp' ); ?>"
+					alt="Illustrative image of a couple relaxing after a home workout"
+					width="960" height="720"
 					loading="lazy"
 				/>
+				<p style="font-size:12px;color:#52677a;text-align:center;margin:8px 0 0;">Illustrative image; not actual testimonial participants.</p>
 
 			</div>
 

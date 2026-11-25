@@ -90,10 +90,25 @@ function club100_get_page_meta() {
 
 	if ( is_front_page() ) {
         return [
-            'title'       => 'Club100 | Fitness Assessment, Training & Measurable Progress',
-            'description' => 'Understand your fitness, train with purpose and measure your progress with Club100 fitness assessments, structured training and reassessment.',
+            'title'       => 'Club100 | Fitness & Wellness From Home',
+            'description' => 'Train from home with Club100 guided fitness, live online sessions and measurable progress. Explore specialised wellness and expert services. Fitness memberships from ₹499/month with annual Self membership.',
             'image'       => get_template_directory_uri() . '/assets/images/social/club100-home.jpg',
         ];
+    }
+
+    if ( is_page() ) {
+        $page = get_queried_object();
+        $parent = get_page_by_path('wellness');
+        if ( $parent && (int)$page->post_parent === (int)$parent->ID ) {
+            $default['title'] = get_the_title($page) . ' | Club100';
+            $default['description'] = (string)get_post_meta($page->ID,'c100_program_summary',true);
+            return $default;
+        }
+        if ( is_page('wellness') || is_page('womens-care') || is_page('book-an-expert') ) {
+            $default['title'] = get_the_title($page) . ' | Club100';
+            $default['description'] = 'Discover upcoming online fitness and specialised wellness offerings from Club100.';
+            return $default;
+        }
     }
 
 	if ( is_page( 'fitness-assessment' ) ) {
@@ -311,3 +326,15 @@ function club100_enqueue_self_trial_offer() {
     )) . ';', 'before');
 }
 add_action('wp_enqueue_scripts', 'club100_enqueue_self_trial_offer');
+
+/** Homepage platform assets. */
+function club100_enqueue_home_platform() {
+    if ( ! is_front_page() ) { return; }
+    $base = get_template_directory();
+    $uri = get_template_directory_uri();
+    wp_enqueue_style( 'club100-home-platform', $uri . '/assets/css/home-platform.css', array('club100-global'), filemtime($base . '/assets/css/home-platform.css') );
+    wp_enqueue_script( 'club100-home-platform', $uri . '/assets/js/home-platform.js', array(), filemtime($base . '/assets/js/home-platform.js'), true );
+}
+add_action( 'wp_enqueue_scripts', 'club100_enqueue_home_platform' );
+
+require_once get_template_directory() . '/inc/program-directory.php';

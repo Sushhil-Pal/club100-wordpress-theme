@@ -12,3 +12,17 @@
 .club100-trial-dialog p{line-height:1.55}
 .club100-trial-close{position:absolute;right:12px;top:9px;background:transparent;border:0;color:#344054;font-size:30px;cursor:pointer;padding:0 9px}
 @media(max-width:600px){.club100-trial-section{padding:42px 18px}.club100-trial-dialog{padding:32px 18px}}
+
+/* Phase 6B: only the dynamically revealed homepage banner. */
+section#club100-trial-revealed-section.club100-trial-section{background:linear-gradient(120deg,#102e48,#18599b);color:#fff;padding:clamp(36px,5vw,64px) 20px;text-align:center}
+section#club100-trial-revealed-section .club100-trial-section-inner{max-width:960px;margin:auto}
+section#club100-trial-revealed-section .club100-eyebrow{color:#c7e4ff}
+section#club100-trial-revealed-section .club100-section-title{color:#fff;font-size:clamp(28px,3.5vw,46px);line-height:1.15;max-width:760px;margin:12px auto}
+section#club100-trial-revealed-section .club100-section-intro{color:#e2edf7;margin:0 auto 20px;max-width:650px}
+section#club100-trial-revealed-section .club100-trial-benefits{list-style:none;padding:0;margin:0 auto 10px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;color:#fff;font-size:15px}
+section#club100-trial-revealed-section .club100-trial-benefits li::before{content:"✓";margin-right:7px;color:#c7e4ff;font-weight:bold}
+section#club100-trial-revealed-section .club100-trial-cta{background:#fff;color:#145da8!important}
+section#club100-trial-revealed-section .club100-trial-cta:hover{background:#e2edf7;color:#102e48!important}
+section#club100-trial-revealed-section .club100-trial-cta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+section#club100-trial-revealed-section .club100-trial-fineprint{color:#c7e4ff}
+@media(max-width:600px){section#club100-trial-revealed-section .club100-trial-benefits{flex-direction:column;align-items:center}}

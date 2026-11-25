@@ -58,13 +58,17 @@
       const section = makeEl('section', 'club100-trial-section club100-section');
       section.id = 'club100-trial-revealed-section';
       const wrap = makeEl('div', 'club100-container club100-trial-section-inner');
-      wrap.append(makeEl('p', 'club100-eyebrow', '14-DAY SELF TRIAL'));
-      wrap.append(makeEl('h2', 'club100-section-title', 'Try Club100 Self for 14 Days — Free'));
+      wrap.append(makeEl('p', 'club100-eyebrow', 'YOUR FITNESS JOURNEY STARTS HERE'));
+      wrap.append(makeEl('h2', 'club100-section-title', '14 Days. Zero Cost. Experience Club100.'));
       wrap.append(makeEl('p', 'club100-section-intro',
-        'Try structured guided workouts on your schedule before choosing a paid membership. No payment details required.'));
+        'Experience structured Strength, Yoga & Cardio workouts from the comfort of your home.'));
+      const benefits = makeEl('ul', 'club100-trial-benefits');
+      ['No payment required', 'No automatic charges', 'Train on your schedule'].forEach(text => {
+        benefits.append(makeEl('li', '', text));
+      });
+      wrap.append(benefits);
       wrap.append(makeButton('Start My Free Trial', 'club100-trial-cta'));
-      wrap.append(makeEl('p', 'club100-trial-fineprint',
-        'Available once per eligible member. No automatic charges.'));
+      wrap.append(makeEl('p', 'club100-trial-fineprint', 'Available once per eligible member.'));
       section.append(wrap);
       target.insertAdjacentElement('afterend', section);
       return;

@@ -1,0 +1,63 @@
+/* Phase 3: shared navigation and program catalogue; hero styles untouched. */
+.c100-nav-wrap {position:relative;font-size:15px;color:var(--club100-navy,#123650)}
+.c100-primary-menu {display:flex;align-items:center;gap:20px;white-space:nowrap}
+.c100-primary-menu a,.c100-nav-group summary {color:inherit;text-decoration:none;font-weight:500;cursor:pointer}
+.c100-nav-group {position:relative;margin:0}
+.c100-nav-group summary {display:flex;align-items:center;gap:7px;list-style:none;padding:12px 0}
+.c100-nav-group summary::-webkit-details-marker {display:none}
+.c100-nav-chevron {width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.c100-nav-group[open] .c100-nav-chevron {transform:rotate(225deg);margin-top:3px}
+.c100-nav-dropdown {position:absolute;top:100%;left:0;min-width:260px;max-width:350px;width:max-content;list-style:none;margin:0;padding:8px;background:#fff;border:1px solid #dce5ef;border-radius:10px;box-shadow:0 12px 30px #12365020;z-index:1002;white-space:normal}
+.c100-nav-group:last-of-type .c100-nav-dropdown {left:auto;right:0}
+.c100-nav-dropdown li {margin:0;padding:0;list-style:none}
+.c100-nav-dropdown a {display:block;padding:10px 12px;border-radius:6px;line-height:1.4}
+.c100-nav-dropdown a:hover,.c100-nav-dropdown a:focus-visible {background:#eef6ff;color:#1769b5}
+.c100-nav-toggle,.c100-nav-mobile-cta {display:none}
+.c100-primary-menu :focus-visible,.c100-nav-toggle:focus-visible {outline:2px solid #1769b5;outline-offset:4px}
+@media(max-width:1050px){
+ .site-header .club100-header-cta {display:none!important}
+ .c100-nav-wrap {position:static}
+ .c100-nav-toggle {display:none;border:0;background:transparent;color:#123650;font-size:27px;cursor:pointer;padding:8px 12px;line-height:1}
+ .c100-nav-wrap.c100-nav-ready .c100-nav-toggle {display:block}
+ .c100-primary-menu {position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:stretch;gap:0;white-space:normal;padding:12px 24px 24px;background:#fff;border-bottom:1px solid #dce5ef;box-shadow:0 12px 24px #12365020;max-height:75dvh;overflow-y:auto;z-index:1003}
+ .c100-nav-ready:not(.c100-nav-open) .c100-primary-menu {display:none}
+ .c100-primary-menu>details,.c100-primary-menu>a {border-bottom:1px solid #e2e9ef}
+ .c100-primary-menu> a,.c100-nav-group summary {padding:15px 0;font-size:17px}
+ .c100-nav-group summary {justify-content:space-between}
+ .c100-nav-dropdown {position:static;width:auto;min-width:0;max-width:none;box-shadow:none;border:0;background:#f3f7fb;margin:0 0 10px;padding:4px 8px}
+ .c100-primary-menu .c100-nav-mobile-cta {display:block;background:#1769b5;color:#fff;text-align:center;border-radius:8px;margin-top:16px;padding:12px;border:0}
+}
+.c100-directory-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:left;margin:30px auto}
+.c100-directory-card {padding:24px;background:white;border:1px solid #dce5ef;border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.c100-directory-card h2 {font-size:22px;line-height:1.25;margin:0;color:#123650}
+.c100-directory-card p {margin:0;line-height:1.6}
+.c100-directory-card a {margin-top:auto;font-weight:600;color:#1769b5}
+.c100-program-status {font-size:13px;font-weight:700;color:#1769b5;text-transform:uppercase;letter-spacing:.04em}
+.c100-detail-intro,.c100-detail-body {max-width:920px;margin:0 auto;padding:40px 24px;color:#123650}
+.c100-detail-intro {background:#f1f7fb;border-radius:14px;margin-top:30px}
+.c100-detail-intro h1 {font-size:clamp(30px,4vw,48px);line-height:1.12}
+.c100-detail-body h2 {font-size:26px;margin:24px 0 10px}
+.c100-detail-body p,.c100-detail-body li {line-height:1.7}
+.c100-program-note {padding:16px;border-left:3px solid #1769b5;background:#f1f7fb}
+.c100-directory-button {display:inline-block;background:#1769b5;color:white!important;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600}
+@media(max-width:800px){.c100-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.c100-directory-grid{grid-template-columns:1fr}.c100-detail-intro,.c100-detail-body{padding:24px 18px}}
+
+/* Phase 5A: visual program directory, shared across discovery pages. */
+.c100-home-wellness-heading{padding-bottom:0}
+.c100-home-wellness-catalogue,.c100-home-wellness-more{padding-inline:20px;margin-block:0!important}
+.c100-home-wellness-catalogue .c100-directory-grid{max-width:1080px;margin:24px auto}
+.c100-home-wellness-more{padding-bottom:64px}
+.c100-visual-directory{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.c100-visual-directory .c100-visual-card{padding:0;overflow:hidden;gap:0;text-decoration:none;color:#123650;box-shadow:0 4px 16px #1236500a;transition:box-shadow .2s,border-color .2s}
+.c100-visual-card:hover,.c100-visual-card:focus-visible{border-color:#1769b5;box-shadow:0 6px 20px #12365020}
+.c100-visual-card:focus-visible{outline:2px solid #1769b5;outline-offset:3px}
+.c100-directory-image,.c100-directory-placeholder{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;height:auto}
+.c100-directory-placeholder{display:grid;place-items:center;background:#edf5fc;color:#1769b5;font-weight:700}
+.c100-directory-content{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.c100-visual-card h2,.c100-visual-card h3{font-size:18px;line-height:1.3;margin:0;color:#123650}
+.c100-visual-card .c100-directory-description{font-size:14px;color:#60788d;line-height:1.5}
+.c100-visual-card .c100-program-status{font-size:10px;letter-spacing:.04em}
+.c100-directory-cta{margin-top:auto;padding-top:5px;font-size:14px;color:#1769b5;font-weight:600}
+@media(max-width:800px){.c100-visual-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.c100-directory-content{padding:12px}.c100-visual-card h2,.c100-visual-card h3{font-size:16px}.c100-visual-card .c100-directory-description{font-size:13px}}
+@media(max-width:350px){.c100-visual-directory{grid-template-columns:1fr}}

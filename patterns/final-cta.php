@@ -21,13 +21,13 @@
 
 		<!-- wp:heading {"level":2,"className":"club100-final-cta-title"} -->
 		<h2 class="wp-block-heading club100-final-cta-title">
-			Choose Your Program. Choose How You Want to Train.
+			Start Your Fitness Journey From Home.
 		</h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"club100-final-cta-copy"} -->
 		<p class="club100-final-cta-copy">
-			Start with the fitness goal that matters to you, then choose the training plan that fits the level of guidance and support you want.
+			Choose your fitness goal and a training plan that fits your life.
 		</p>
 		<!-- /wp:paragraph -->
 
@@ -37,7 +37,7 @@
 			<!-- wp:button -->
 			<div class="wp-block-button">
 				<a class="wp-block-button__link wp-element-button" href="/#club100-programs">
-					Choose Your Program
+					Find Your Fitness Program
 				</a>
 			</div>
 			<!-- /wp:button -->
