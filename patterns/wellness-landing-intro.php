@@ -11,7 +11,7 @@
 <!-- wp:group {"className":"club100-container club100-center","layout":{"type":"default"}} -->
 <div class="wp-block-group club100-container club100-center">
 <!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Specialised Programs</h1><!-- /wp:heading -->
-<!-- wp:paragraph --><p>Explore upcoming professionally guided wellness programs designed for your lifestyle, right from your home.</p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>Discover professionally guided wellness programs designed around your individual needs, goals and lifestyle — right from your home.</p><!-- /wp:paragraph -->
 <!-- wp:club100/program-directory {} /-->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->

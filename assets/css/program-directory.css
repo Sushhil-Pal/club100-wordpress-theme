@@ -75,3 +75,72 @@
  .c100-fitness-nav .c100-nav-group summary{grid-row:1;grid-column:2;min-width:44px;justify-content:center;padding:15px 8px}
  .c100-fitness-nav .c100-nav-dropdown{grid-row:2;grid-column:1/-1}
 }
+
+/* Phase 8B: shared specialised product detail, scoped to detail wrapper. */
+.c100-product-detail{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:32px 24px 56px;color:#123650}
+.c100-product-detail *{box-sizing:border-box}
+.c100-product-breadcrumb{font-size:13px;line-height:1.6;margin:0 0 24px;color:#52677a;overflow-wrap:anywhere}
+.c100-product-breadcrumb a{color:#1769b5;text-decoration:underline;text-underline-offset:3px}
+.c100-product-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.c100-product-media{border-radius:16px;overflow:hidden;background:#f1f7fb}
+.c100-product-media .c100-directory-image{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.c100-product-info h1{font-size:clamp(28px,3.5vw,42px);line-height:1.13;margin:12px 0;color:#123650;overflow-wrap:anywhere}
+.c100-product-info .club100-eyebrow{margin:0}
+.c100-product-info .c100-program-status{display:inline-block;background:#eaf3fc;border-radius:6px;padding:5px 10px;margin:0 0 12px}
+.c100-product-summary{font-size:17px;line-height:1.6;margin:0 0 16px}
+.c100-product-facts{padding:0;list-style:none;margin:0 0 20px;display:grid;gap:8px}
+.c100-product-facts li:before{content:"✓";color:#1769b5;margin-right:10px;font-weight:700}
+.c100-product-availability{background:#f1f7fb;border:1px solid #dce5ef;border-radius:12px;padding:20px}
+.c100-product-detail h2{font-size:24px;line-height:1.3;margin:0 0 12px;color:#123650}
+.c100-product-availability h2{font-size:18px}
+.c100-product-detail p{line-height:1.6}
+.c100-product-availability p{margin:0 0 16px}
+.c100-product-body,.c100-product-related{margin-top:40px;padding-top:28px;border-top:1px solid #dce5ef}
+.c100-product-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:14px;margin:16px 0 28px}
+.c100-product-topics li{background:#f1f7fb;border:1px solid #dce5ef;border-radius:12px;padding:20px;font-weight:600;line-height:1.5}
+.c100-product-body .c100-program-note{margin-top:24px;border-radius:0 8px 8px 0}
+.c100-product-body .c100-program-note h2{font-size:17px;margin:0 0 6px}
+.c100-product-body .c100-program-note p{margin:0}
+.c100-product-related .c100-directory-grid{margin:20px 0 0}
+.c100-product-detail a:focus-visible{outline:2px solid #1769b5;outline-offset:4px}
+@media(max-width:760px){.c100-product-detail{padding:20px 16px 36px}.c100-product-hero{grid-template-columns:1fr;gap:22px}.c100-product-topics{grid-template-columns:1fr;gap:10px}.c100-product-topics li{padding:14px}.c100-product-body,.c100-product-related{margin-top:28px;padding-top:24px}.c100-product-detail h2{font-size:21px}}
+
+/* Phase 8E: Women's Care storefront only. */
+.c100-women{color:#123650;box-sizing:border-box;margin-block:0!important}
+.c100-women *{box-sizing:border-box}
+.c100-women-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:360px;background:#12395b;overflow:hidden;color:#fff}
+.c100-women-hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;z-index:-2}
+.c100-women-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102d47f5 0%,#102d47db 35%,#102d4777 60%,#102d4712 100%)}
+.c100-women-hero-copy{width:min(1080px,100%);margin:0 auto;padding:44px 24px}
+.c100-women-hero-copy h1{color:#fff;font-size:clamp(32px,4vw,50px);line-height:1.12;margin:12px 0;max-width:15ch}
+.c100-women-hero-copy p{color:#fff;max-width:48ch;line-height:1.6}
+.c100-women-hero-copy .club100-eyebrow{color:#c7e4ff}
+.c100-women-hero-copy .c100-directory-button{background:#fff;color:#145da8!important}
+.c100-women-section{padding:48px 20px;background:white;scroll-margin-top:90px}
+.c100-women-container{max-width:1080px;margin:0 auto!important;width:100%}
+.c100-women-heading{text-align:center;margin:0 auto 22px;max-width:720px}
+.c100-women h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:10px 0;color:#123650}
+.c100-women-heading p{margin:8px 0;line-height:1.6}
+.c100-women .c100-directory-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:24px auto}
+.c100-women .c100-directory-card{flex:0 0 calc((100% - 36px)/3);min-width:0}
+.c100-women-price{text-align:center;margin:18px 0 4px;color:#1769b5}
+.c100-women-price strong{font-size:24px}
+.c100-women-small{text-align:center;font-size:13px;line-height:1.6;color:#52677a;margin:8px auto 0}
+.c100-women-specialised{background:#f1f7fb}
+.c100-women-expert{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);align-items:center;gap:30px;padding:24px;background:#f1f7fb;border-radius:16px}
+.c100-women-expert img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.c100-women-expert p{line-height:1.6}
+.c100-women a:focus-visible{outline:2px solid #1769b5;outline-offset:4px}
+@media(max-width:760px){.c100-women-hero{display:block;min-height:0;background:#12395b}.c100-women-hero-image{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;z-index:auto}.c100-women-hero:before{display:none}.c100-women-hero-copy{padding:24px 20px 30px}.c100-women-section{padding:32px 16px}.c100-women .c100-directory-grid{gap:12px}.c100-women .c100-directory-card{flex-basis:calc((100% - 12px)/2)}.c100-women-expert{grid-template-columns:1fr;gap:18px;padding:18px}}
+@media(max-width:350px){.c100-women .c100-directory-card{flex-basis:100%}}
+
+/* Phase 8E.1: dedicated Women's Care imagery. */
+.c100-women-hero{min-height:clamp(420px,33.333vw,680px)}
+.c100-women-hero-picture{position:absolute;inset:0;z-index:-2;display:block}
+.c100-women-hero-picture .c100-women-hero-image{object-position:right top;z-index:auto}
+.c100-women-hero:before{background:linear-gradient(90deg,#102d47f5 0%,#102d47d9 28%,#102d4766 51%,#102d4700 76%)}
+@media(max-width:760px){
+ .c100-women-hero{min-height:0}
+ .c100-women-hero-picture{position:relative;inset:auto;z-index:auto}
+ .c100-women-hero-picture .c100-women-hero-image{width:100%;height:auto;aspect-ratio:6/5;object-fit:contain;object-position:center;display:block}
+}
