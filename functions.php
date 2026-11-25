@@ -338,3 +338,11 @@ function club100_enqueue_home_platform() {
 add_action( 'wp_enqueue_scripts', 'club100_enqueue_home_platform' );
 
 require_once get_template_directory() . '/inc/program-directory.php';
+
+/** Fitness landing page assets. */
+function club100_enqueue_fitness_landing() {
+    if ( ! is_page('fitness') ) { return; }
+    $path = '/assets/css/fitness-landing.css';
+    wp_enqueue_style('club100-fitness-landing', get_template_directory_uri() . $path, array('club100-global'), filemtime(get_template_directory() . $path));
+}
+add_action('wp_enqueue_scripts', 'club100_enqueue_fitness_landing');

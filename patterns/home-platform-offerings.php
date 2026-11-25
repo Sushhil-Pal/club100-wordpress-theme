@@ -13,7 +13,7 @@
 <div class="c100-grid c100-four c100-category-grid">
 <?php
 $categories = [
- ['fitness','Fitness','Strength, Yoga & Cardio from home.','/fitness/'],
+ ['fitness','Fitness','Strength, Yoga & Cardio from home.','/#club100-programs'],
  ['wellness','Specialised Programs','Focused wellness for your specific needs.','/wellness/'],
  ['women','Women’s Care','Wellness for every stage of life.','/womens-care/'],
  ['expert','Book an Expert','Explore upcoming one-on-one services.','/book-an-expert/'],

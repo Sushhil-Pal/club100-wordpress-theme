@@ -13,7 +13,7 @@
 <!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Club100 Women’s Care</h1><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Fitness and wellness for every stage of life, accessible from home. Explore our upcoming specialised programs and existing fitness memberships.</p><!-- /wp:paragraph -->
 <!-- wp:club100/program-directory {"women":true} /-->
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/fitness/">Explore Fitness &amp; Weight Management</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/#club100-programs">Explore Fitness &amp; Weight Management</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 <!-- wp:paragraph --><p>Condition-specific and maternity programs will require appropriate professional oversight and screening.</p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
 </div><!-- /wp:group -->

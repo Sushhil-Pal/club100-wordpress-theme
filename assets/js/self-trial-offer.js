@@ -83,7 +83,13 @@
     box.append(makeEl('strong', '', 'Want to try Self first?'));
     box.append(makeEl('p', '', 'Try 14 days free before subscribing. No payment details required.'));
     box.append(makeButton('Start 14-Day Free Trial', 'club100-trial-cta'));
-    card.append(box);
+    const grid = card.closest('.c100-membership-selection .club100-plan-grid');
+    if (grid) {
+      box.classList.add('c100-trial-wide');
+      grid.insertAdjacentElement('afterend', box);
+    } else {
+      card.append(box);
+    }
   }
 
   function reveal() {

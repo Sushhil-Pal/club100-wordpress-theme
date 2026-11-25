@@ -61,3 +61,17 @@
 .c100-directory-cta{margin-top:auto;padding-top:5px;font-size:14px;color:#1769b5;font-weight:600}
 @media(max-width:800px){.c100-visual-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.c100-directory-content{padding:12px}.c100-visual-card h2,.c100-visual-card h3{font-size:16px}.c100-visual-card .c100-directory-description{font-size:13px}}
 @media(max-width:350px){.c100-visual-directory{grid-template-columns:1fr}}
+
+/* Fitness: link to homepage, separate accessible dropdown toggle. */
+.c100-fitness-nav{display:flex;align-items:center;gap:6px;position:relative}
+.c100-fitness-nav .c100-nav-group{position:static}
+.c100-fitness-nav .c100-nav-group summary{padding:12px 8px;min-height:44px;box-sizing:border-box}
+.c100-fitness-nav .c100-nav-dropdown{left:0;right:auto}
+.c100-fitness-nav-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1050px){
+ .c100-fitness-nav{display:grid;grid-template-columns:1fr auto;gap:0;border-bottom:1px solid #e2e9ef}
+ .c100-fitness-nav>a{padding:15px 0;font-size:17px;grid-row:1;grid-column:1}
+ .c100-fitness-nav .c100-nav-group{display:contents}
+ .c100-fitness-nav .c100-nav-group summary{grid-row:1;grid-column:2;min-width:44px;justify-content:center;padding:15px 8px}
+ .c100-fitness-nav .c100-nav-dropdown{grid-row:2;grid-column:1/-1}
+}

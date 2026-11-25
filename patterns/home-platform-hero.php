@@ -12,7 +12,7 @@
 <div class="c100-slides" id="c100-hero-slides">
 <?php
 $slides = [
- ['Fitness & Wellness','Strength, Yoga & Cardio. Right From Your Home.','Structured fitness programs, expert guidance and measurable progress.','Fitness memberships from','₹499/month*','Explore Fitness','/fitness/','Explore Programs','/wellness/','brand','Adults exercising with dumbbells and a yoga mat at home'],
+ ['Fitness & Wellness','Strength, Yoga & Cardio. Right From Your Home.','Structured fitness programs, expert guidance and measurable progress.','Fitness memberships from','₹499/month*','Explore Fitness','/#club100-programs','Explore Programs','/wellness/','brand','Adults exercising with dumbbells and a yoga mat at home'],
  ['Club100 Fitness','Train Your Way.','Self-guided workouts, live group classes or personal coaching — from home.','Self from ₹499/mo*','Live Group from ₹899/mo*','Choose Your Program','/#club100-programs','Ways to Train','/ways-to-train/','fitness','Strength, mobility and cardio exercises in a living room'],
  ['Women’s Care','Your Wellness. Every Stage of Life.','Explore fitness and upcoming wellness programs for women.','','','Explore Women’s Care','/womens-care/','','','women','Women of different ages enjoying gentle movement together'],
  ['Specialised Programs','Feel Better. Live Better.','Discover upcoming face yoga, nutrition and metabolic wellness programs.','','','Explore Programs','/wellness/','','','wellness','Woman practising facial massage beside nutritious food'],

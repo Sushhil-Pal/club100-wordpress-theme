@@ -8108,3 +8108,76 @@ footer.wp-block-template-part a:hover {
   }
 
 }
+
+/* Phase 7B.1 — compact membership selection, scoped to Ways to Train */
+.club100-training-options-hero {padding: clamp(24px,4vw,48px) 0!important;}
+.club100-training-options-hero .club100-selected-program {margin:12px auto 0;gap:6px;}
+.club100-training-options-hero .club100-selected-program-name {font-size:clamp(28px,4vw,42px);}
+.club100-training-options-hero .club100-selected-program-copy {font-size:16px;margin:0;}
+.club100-training-options-hero .c100-change-program {display:block;margin-top:8px;color:var(--club100-blue);font-weight:700;font-size:14px;}
+.club100-training-options-hero .club100-training-options-title {font-size:clamp(28px,4vw,42px);margin-bottom:12px;}
+.c100-membership-selection {padding:clamp(24px,4vw,48px) 0!important;}
+.c100-membership-selection .club100-plan-grid {margin-top:24px;gap:16px;}
+.c100-membership-selection .club100-plan-card {padding:22px;}
+.c100-membership-selection .club100-plan-card h3 {margin-bottom:10px;font-size:26px;}
+.c100-membership-selection .club100-plan-label {margin-bottom:8px;}
+.c100-membership-selection .club100-plan-price {margin:16px 0;}
+.c100-membership-selection .club100-plan-summary {min-height:0;margin-bottom:14px;}
+.c100-membership-selection .club100-plan-features {gap:7px;margin-bottom:20px;}
+.c100-membership-selection .club100-plan-cta {margin-top:auto;}
+.c100-membership-selection .c100-membership-common {margin-top:24px;padding:22px;border-radius:16px;background:#eff6fb;border:1px solid var(--club100-border);}
+.c100-membership-common h3 {text-align:center;margin:0 0 16px;color:var(--club100-navy);font-size:22px;}
+.c100-membership-common ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;}
+.c100-membership-common li {font-size:15px;color:var(--club100-navy);padding-left:24px;position:relative;}
+.c100-membership-common li::before {content:"✓";position:absolute;left:0;color:var(--club100-blue);font-weight:700;}
+@media(max-width:680px){.c100-membership-common ul {grid-template-columns:repeat(2,minmax(0,1fr));}.c100-membership-common li {font-size:13px;}.c100-membership-selection .club100-plan-card {padding:18px;}}
+
+/* Phase 7B.2–4 — Ways to Train only */
+.c100-membership-selection .club100-plan-card {display:flex;flex-direction:column;}
+.c100-membership-selection .club100-plan-capacity {align-self:flex-start;}
+.c100-membership-selection .club100-plan-cta {margin-top:auto;}
+.c100-membership-selection .c100-trial-wide {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:20px 24px;margin:24px 0 0;}
+.c100-membership-selection .c100-trial-wide strong {color:#12395b;font-size:20px;grid-column:1;}
+.c100-membership-selection .c100-trial-wide p {grid-column:1;margin:0;}
+.c100-membership-selection .c100-trial-wide a {grid-column:2;grid-row:1/3;margin:0;}
+.c100-ways-detail {padding:clamp(32px,4vw,56px) 0;margin-block:0!important;max-width:none!important;color:#12395b;background:#f1f7fb;}
+.c100-ways-levels {background:#fff;}
+.c100-ways-detail h2 {font-size:clamp(26px,3vw,38px);line-height:1.2;margin:10px 0 14px;}
+.c100-ways-detail .c100-fit-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;}
+.c100-ways-detail .c100-fit-format,.c100-ways-detail .c100-fit-level {background:#fff;border:1px solid #d9e4ec;border-radius:16px;overflow:hidden;min-width:0;}
+.c100-ways-detail .c100-fit-format img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin:0;}
+.c100-ways-detail .c100-fit-format-copy,.c100-ways-detail .c100-fit-level {padding:20px;}
+.c100-ways-detail .c100-fit-format-label {font-weight:800;letter-spacing:.08em;margin:0;color:#12395b;}
+.c100-ways-detail .c100-fit-flow .c100-fit-format-label {color:#287d73;}
+.c100-ways-detail .c100-fit-pulse .c100-fit-format-label {color:#bd493b;}
+.c100-ways-detail h3 {font-size:21px;margin:8px 0;line-height:1.25;}
+.c100-ways-detail p {line-height:1.5;}
+.c100-ways-detail .c100-fit-format-copy p:last-child,.c100-ways-detail .c100-fit-level p {font-size:15px;color:#52677a;margin-bottom:0;}
+.c100-ways-detail .c100-fit-tagline {text-align:center;margin:24px 0 0;font-size:15px;font-weight:600;}
+.c100-ways-detail .c100-level-bars {display:flex;align-items:flex-end;gap:5px;height:36px;}
+.c100-ways-detail .c100-level-bars span {width:12px;background:#d5e2ed;border-radius:3px;height:14px;}
+.c100-ways-detail .c100-level-bars span:nth-child(2) {height:24px;}
+.c100-ways-detail .c100-level-bars span:nth-child(3) {height:34px;}
+.c100-ways-detail .c100-level-bars .is-filled {background:#1768bd;}
+@media(max-width:680px){.c100-membership-selection .c100-trial-wide {grid-template-columns:1fr;padding:18px;}.c100-membership-selection .c100-trial-wide a {grid-column:1;grid-row:auto;justify-self:start;margin-top:8px;}.c100-ways-detail .c100-fit-grid {grid-template-columns:1fr;gap:12px;}.c100-ways-detail .c100-fit-format-copy,.c100-ways-detail .c100-fit-level {padding:16px;}}
+
+/* Phase 7B.3 — private training and native FAQ accordion */
+.c100-ways-private .c100-private-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px;align-items:stretch}
+.c100-ways-private .c100-private-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px;background:#fff;border:1px solid #d9e4ec;border-radius:16px}
+.c100-ways-private .c100-private-icon{width:36px;height:36px;color:#1768bd;margin-bottom:6px}
+.c100-ways-private .c100-private-card p{margin:0 0 12px;color:#52677a;font-size:15px}
+.c100-ways-private .c100-private-card ul{list-style:none;padding:14px 0 0;margin:0 0 20px;border-top:1px solid #d9e4ec;width:100%;color:#52677a;font-size:15px}
+.c100-ways-private .c100-private-card li{position:relative;padding-left:22px;margin:7px 0}
+.c100-ways-private .c100-private-card li::before{content:"✓";position:absolute;left:0;color:#1768bd;font-weight:700}
+.c100-ways-private .c100-private-link{display:block;margin-top:auto;border:1px solid #1768bd;border-radius:8px;padding:10px 14px;color:#1768bd;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
+.c100-ways-private .c100-private-link:hover{background:#eff6fb}
+.c100-ways-faq{background:#fff}
+.c100-ways-faq .c100-faq-list{max-width:850px;margin:24px auto 0;border:1px solid #d9e4ec;border-radius:14px;overflow:hidden;background:#fff}
+.c100-ways-faq details+details{border-top:1px solid #d9e4ec}
+.c100-ways-faq summary{cursor:pointer;padding:16px 20px;font-weight:600;line-height:1.45;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.c100-ways-faq summary::-webkit-details-marker{display:none}
+.c100-ways-faq summary::after{content:"+";font-size:22px;color:#1768bd;flex:none}
+.c100-ways-faq details[open] summary::after{content:"−"}
+.c100-ways-faq details p{padding:0 20px 18px;margin:0;color:#52677a;font-size:15px}
+.c100-ways-faq summary:focus-visible,.c100-ways-private .c100-private-link:focus-visible{outline:2px solid #1768bd;outline-offset:-3px}
+@media(max-width:680px){.c100-ways-private .c100-private-grid{grid-template-columns:1fr;gap:12px}.c100-ways-private .c100-private-card{padding:18px}.c100-ways-faq summary{padding:14px 16px}.c100-ways-faq details p{padding:0 16px 16px}}

@@ -13,7 +13,7 @@ function c100_nav_link($label, $url) {
     return '<a href="'.esc_url($url).'">'.esc_html($label).'</a>';
 }
 function c100_nav_group($label, $links) {
-    $out = '<details class="c100-nav-group"><summary>'.esc_html($label).'<span aria-hidden="true" class="c100-nav-chevron"></span></summary><ul class="c100-nav-dropdown">';
+    $out = '<details class="c100-nav-group"><summary>'.($label === 'Fitness programs' ? '<span class="c100-fitness-nav-label">Fitness programs</span>' : esc_html($label)).'<span aria-hidden="true" class="c100-nav-chevron"></span></summary><ul class="c100-nav-dropdown">';
     foreach ($links as $link) $out .= '<li>'.c100_nav_link($link[0], $link[1]).'</li>';
     return $out.'</ul></details>';
 }
@@ -28,7 +28,7 @@ function c100_primary_navigation() {
     $expert = [];
     foreach (['Personal Yoga'=>'yoga','Dietitian Consultation'=>'nutrition','Personal Fitness Training'=>'fitness-coach','Face Yoga Session'=>'face-yoga'] as $label=>$anchor) $expert[] = [$label,home_url('/book-an-expert/#'.$anchor)];
     $expert[] = ['Explore All Experts',home_url('/book-an-expert/')];
-    return '<div class="c100-nav-wrap"><button type="button" class="c100-nav-toggle" aria-controls="c100-primary-menu" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button><nav id="c100-primary-menu" class="c100-primary-menu" aria-label="Primary navigation">'.c100_nav_group('Fitness',$fitness).c100_nav_group('Specialised Programs',$wellness).c100_nav_link("Women's Care",home_url('/womens-care/')).c100_nav_group('Book an Expert',$expert).'<a class="c100-nav-mobile-cta" href="'.esc_url(home_url('/#club100-programs')).'">Get Started</a></nav></div>';
+    return '<div class="c100-nav-wrap"><button type="button" class="c100-nav-toggle" aria-controls="c100-primary-menu" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button><nav id="c100-primary-menu" class="c100-primary-menu" aria-label="Primary navigation">'.'<div class="c100-fitness-nav">'.c100_nav_link('Fitness',home_url('/#club100-programs')).c100_nav_group('Fitness programs',$fitness).'</div>'.c100_nav_group('Specialised Programs',$wellness).c100_nav_link("Women's Care",home_url('/womens-care/')).c100_nav_group('Book an Expert',$expert).'<a class="c100-nav-mobile-cta" href="'.esc_url(home_url('/#club100-programs')).'">Get Started</a></nav></div>';
 }
 add_shortcode('c100_primary_navigation','c100_primary_navigation');
 
@@ -100,3 +100,13 @@ add_action('init', function () {
         },
     ]);
 });
+
+/** Retire the duplicate Fitness landing page from the customer journey. */
+add_action('template_redirect', function () {
+    if (!is_page('fitness') || is_preview() || is_customize_preview()) return;
+    if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET','HEAD'], true)) return;
+    $query = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
+    $target = home_url('/') . ($query ? '?' . $query : '') . '#club100-programs';
+    wp_safe_redirect($target, 302);
+    exit;
+}, 2);

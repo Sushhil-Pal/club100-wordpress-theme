@@ -48,7 +48,8 @@
 			<strong class="club100-selected-program-name"></strong>
 
 			<span class="club100-selected-program-copy">
-				Now choose how you want to train.
+				Now choose the level of guidance that suits you.
+				<a class="c100-change-program" href="<?php echo esc_url(home_url('/#club100-programs')); ?>">Change fitness program &rarr;</a>
 			</span>
 
 		</div>
@@ -61,8 +62,8 @@
 
 
 <!-- MAIN PLAN OPTIONS -->
-<!-- wp:group {"align":"full","className":"club100-section club100-bg-white","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull club100-section club100-bg-white">
+<!-- wp:group {"align":"full","className":"club100-section club100-bg-white c100-membership-selection","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull club100-section club100-bg-white c100-membership-selection">
 
 	<div class="club100-container">
 
@@ -73,11 +74,11 @@
 			</p>
 
 			<h2 class="club100-section-title">
-				Choose How Much Coach Attention You Want
+				Choose Your Membership
 			</h2>
 
 			<p class="club100-section-intro">
-				Every live Club100 plan follows the same structured fitness approach. Choose based on the group size and level of coach attention you prefer.
+				Same structured fitness program. Choose the flexibility, group size and level of coach attention that suit you.
 			</p>
 
 		</div>
@@ -93,6 +94,7 @@
 				</p>
 
 				<h3>Self</h3>
+				<div class="club100-plan-capacity">Self-guided</div>
 
 				<div class="club100-plan-price">
 					<span class="club100-plan-price-prefix">From</span>
@@ -100,7 +102,7 @@
 						<strong>₹499</strong>
 						<span>/month</span>
 					</div>
-					<small class="club100-plan-price-note">with annual membership</small>
+					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -108,13 +110,9 @@
 				</p>
 
 				<ul class="club100-plan-features">
-					<li>Structured Club100 workout program</li>
-					<li>Pre-recorded training sessions</li>
-					<li>POWER, FLOW &amp; PULSE workouts</li>
+					<li>Pre-recorded guided workouts</li>
+					<li>Train on your own schedule</li>
 					<li>Self-assessment</li>
-					<li>Workout and progress tracking</li>
-					<li>Club100 app access</li>
-					<li>Train at your own schedule</li>
 				</ul>
 
 				<a class="club100-plan-cta" data-plan="self" href="/#club100-programs">
@@ -143,7 +141,7 @@
 						<strong>₹899</strong>
 						<span>/month</span>
 					</div>
-					<small class="club100-plan-price-note">with annual membership</small>
+					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -152,10 +150,7 @@
 
 				<ul class="club100-plan-features">
 					<li>Live trainer-led sessions</li>
-					<li>Maximum 25 members per session</li>
-					<li>POWER, FLOW &amp; PULSE workouts</li>
 					<li>Group motivation and accountability</li>
-					<li>Progress tracking in the Club100 app</li>
 					<li>Regular fitness journey guidance</li>
 				</ul>
 
@@ -167,11 +162,7 @@
 
 
 			<!-- GROUP PLUS -->
-			<div class="club100-plan-card club100-plan-card-featured">
-
-				<p class="club100-plan-badge">
-					POPULAR
-				</p>
+			<div class="club100-plan-card">
 
 				<p class="club100-plan-label">
 					MORE INTERACTION
@@ -189,7 +180,7 @@
 						<strong>₹1,199</strong>
 						<span>/month</span>
 					</div>
-					<small class="club100-plan-price-note">with annual membership</small>
+					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -198,11 +189,8 @@
 
 				<ul class="club100-plan-features">
 					<li>Live trainer-led sessions</li>
-					<li>Maximum 15 members per session</li>
-					<li>More coach interaction</li>
-					<li>Easier Q&amp;A during sessions</li>
+					<li>More coach interaction and easier Q&amp;A</li>
 					<li>More form and technique feedback</li>
-					<li>Club100 app progress tracking</li>
 				</ul>
 
 				<a class="club100-plan-cta" data-plan="group-plus" href="/#club100-programs">
@@ -231,7 +219,7 @@
 						<strong>₹1,899</strong>
 						<span>/month</span>
 					</div>
-					<small class="club100-plan-price-note">with annual membership</small>
+					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -240,11 +228,8 @@
 
 				<ul class="club100-plan-features">
 					<li>Live trainer-led sessions</li>
-					<li>Maximum 10 members per session</li>
 					<li>Higher individual coach attention</li>
-					<li>Frequent form and technique correction</li>
-					<li>More personalized workout feedback</li>
-					<li>Club100 app progress tracking</li>
+					<li>Frequent technique correction and feedback</li>
 				</ul>
 
 				<a class="club100-plan-cta" data-plan="focus" href="/#club100-programs">
@@ -273,7 +258,7 @@
 						<strong>₹2,899</strong>
 						<span>/month</span>
 					</div>
-					<small class="club100-plan-price-note">with annual membership</small>
+					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -282,11 +267,8 @@
 
 				<ul class="club100-plan-features">
 					<li>Live trainer-led sessions</li>
-					<li>Maximum 5 members per session</li>
 					<li>Closest coach supervision</li>
-					<li>Frequent individual corrections and feedback</li>
 					<li>Enhanced progress reviews</li>
-					<li>Club100 app progress tracking</li>
 				</ul>
 
 				<a class="club100-plan-cta" data-plan="coach" href="/#club100-programs">
@@ -297,7 +279,11 @@
 
 		</div>
 
-		<p class="club100-plan-note">
+		<div class="c100-membership-common">
+            <h3>Included in every membership</h3>
+            <ul><li>POWER — Strength Training</li><li>FLOW — Yoga &amp; Mobility</li><li>PULSE — Musical Cardio</li><li>Fitness Assessment</li><li>Progress Tracking</li><li>Club100 App Access</li></ul>
+        </div>
+        <p class="club100-plan-note">
 			<strong>
 				Same Club100 program structure. Smaller groups mean more coach attention.
 			</strong>
@@ -310,104 +296,36 @@
 <!-- /wp:group -->
 
 
-<!-- PRIVATE / PERSONAL -->
-<!-- wp:group {"align":"full","className":"club100-section club100-bg-light","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull club100-section club100-bg-light">
-
-	<div class="club100-container">
-
-		<div class="club100-center">
-
-			<p class="club100-eyebrow">
-				MORE PERSONAL
-			</p>
-
-			<h2 class="club100-section-title">
-				Want to Train Your Own Way?
-			</h2>
-
-			<p class="club100-section-intro">
-				For families, friends or individuals who want a more customized experience.
-			</p>
-
-		</div>
+<?php
+$formats = array(
+ array('power','POWER','Strength Training','Build strength, muscular endurance and functional fitness.','Woman performing a dumbbell squat at home'),
+ array('flow','FLOW','Yoga & Mobility','Improve flexibility, balance and movement quality.','Man practising Warrior II yoga at home'),
+ array('pulse','PULSE','Musical Cardio','Build stamina, cardiovascular fitness and endurance.','Woman enjoying a musical cardio workout at home'),
+);
+?>
+<!-- wp:html -->
+<section class="alignfull c100-fit-formats c100-ways-detail" id="fitness-training-formats"><div class="club100-container"><div class="club100-center"><p class="club100-eyebrow">OUR TRAINING FORMATS</p><h2>Three Training Formats. One Complete Membership.</h2><p class="c100-fit-intro">A balanced mix of strength, mobility and cardio to keep your workouts varied and engaging.</p></div><div class="c100-fit-grid">
+<?php foreach ($formats as $format) : ?>
+<article class="c100-fit-format c100-fit-<?php echo esc_attr($format[0]); ?>"><img loading="lazy" decoding="async" width="800" height="600" src="<?php echo esc_url(get_template_directory_uri().'/assets/images/fitness/'.$format[0].'.webp'); ?>" alt="<?php echo esc_attr($format[4]); ?>"><div class="c100-fit-format-copy"><p class="c100-fit-format-label"><?php echo esc_html($format[1]); ?></p><h3><?php echo esc_html($format[2]); ?></h3><p><?php echo esc_html($format[3]); ?></p></div></article>
+<?php endforeach; ?>
+</div><p class="c100-fit-tagline">Different formats. One goal — better all-round fitness.</p></div></section>
+<!-- /wp:html -->
 
 
-		<div class="club100-private-plan-grid">
+<!-- wp:html -->
+<section class="alignfull c100-ways-detail c100-ways-levels" id="fitness-levels"><div class="club100-container"><div class="club100-center"><p class="club100-eyebrow">FITNESS LEVELS</p><h2>Train at Your Fitness Level</h2><p>Start at an intensity that suits you. Progress when you are ready.</p></div><div class="c100-fit-grid">
+<?php foreach (array(array('Core','Build your foundation with approachable workouts and consistent practice.',1),array('Strong','Challenge yourself with more demanding workouts.',2),array('Performance','Higher-intensity workouts for experienced members.',3)) as $level) : ?>
+<article class="c100-fit-level"><div class="c100-level-bars" aria-hidden="true"><?php for ($i=1;$i<=3;$i++) : ?><span class="<?php echo $i <= $level[2] ? 'is-filled' : ''; ?>"></span><?php endfor; ?></div><h3><?php echo esc_html($level[0]); ?></h3><p><?php echo esc_html($level[1]); ?></p></article>
+<?php endforeach; ?>
+</div><p class="c100-fit-tagline">Self members choose their level. For trainer-led memberships, your trainer guides level selection and progression.</p></div></section>
+<!-- /wp:html -->
 
-			<!-- PRIVATE GROUP -->
-			<div class="club100-private-plan-card">
-
-				<p class="club100-plan-label">
-					YOUR OWN GROUP
-				</p>
-
-				<h3>
-					Private Group
-				</h3>
-
-				<p>
-					Create a Club100 group with your friends, family or colleagues and train together even if you live in different locations.
-				</p>
-
-				<ul>
-					<li>Your own private group</li>
-					<li>Online or onsite options</li>
-					<li>Trainer-led sessions</li>
-					<li>Shared fitness journey</li>
-					<li>Group-based pricing</li>
-				</ul>
-
-				<a
-					href="/contact/"
-					class="club100-text-link"
-				>
-					Ask About Private Groups →
-				</a>
-
-			</div>
-
-
-			<!-- PERSONAL -->
-			<div class="club100-private-plan-card">
-
-				<p class="club100-plan-label">
-					MAXIMUM ATTENTION
-				</p>
-
-				<h3>
-					Personal
-				</h3>
-
-				<p>
-					One-to-one training for members who want individual attention, customized guidance and maximum flexibility.
-				</p>
-
-				<ul>
-					<li>Dedicated trainer attention</li>
-					<li>Personalized training guidance</li>
-					<li>Flexible scheduling</li>
-					<li>Closer progress monitoring</li>
-					<li>Customized support</li>
-				</ul>
-
-				<a
-					href="/contact/"
-					class="club100-text-link"
-				>
-					Ask About Personal Training →
-				</a>
-
-			</div>
-
-		</div>
-
-	</div>
-
-</div>
-<!-- /wp:group -->
-
-
+<!-- wp:html -->
+<section class="alignfull c100-ways-detail c100-ways-private" aria-labelledby="c100-private-title"><div class="club100-container"><div class="club100-center"><p class="club100-eyebrow">MORE PERSONALISED OPTIONS</p><h2 id="c100-private-title">Want to Train Your Own Way?</h2><p>Flexible training options designed around you.</p></div><div class="c100-private-grid"><article class="c100-private-card"><svg class="c100-private-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 4 5v1"/></svg><h3>Private Group</h3><p>Train with your friends, family or colleagues, even from different locations.</p><ul><li>Your own private group</li><li>Dedicated trainer-led sessions</li><li>Scheduling arranged with your group</li><li>Group-based pricing</li></ul><a class="c100-private-link" href="/contact/">Enquire About Private Groups</a></article><article class="c100-private-card"><svg class="c100-private-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><h3>Personal Training</h3><p>One-on-one training with dedicated attention and personalised guidance.</p><ul><li>Dedicated personal trainer</li><li>Personalised workout guidance</li><li>Flexible scheduling</li><li>Individual progress monitoring</li></ul><a class="c100-private-link" href="/contact/">Enquire About Personal Training</a></article></div></div></section>
+<!-- /wp:html -->
+<!-- wp:html -->
+<section class="alignfull c100-ways-detail c100-ways-faq" aria-labelledby="c100-faq-title"><div class="club100-container"><div class="club100-center"><p class="club100-eyebrow">GOOD TO KNOW</p><h2 id="c100-faq-title">Frequently Asked Questions</h2></div><div class="c100-faq-list"><details><summary>Do I need fitness equipment?</summary><p>Equipment requirements depend on the workouts and your fitness level. Many exercises can be performed using your body weight.</p></details><details><summary>Can I join if I am a beginner?</summary><p>Yes. Our Core level provides an approachable starting point.</p></details><details><summary>Do I get Strength, Yoga and Cardio in one membership?</summary><p>Yes. POWER, FLOW and PULSE are part of the structured Club100 fitness program.</p></details><details><summary>What is the difference between the membership plans?</summary><p>The plans primarily differ in training delivery, group size and the level of individual coach attention.</p></details><details><summary>When does my membership start?</summary><p>Self memberships follow the existing activation process. Trainer-led membership validity begins when training commences after onboarding.</p></details><details><summary>How do I track my fitness progress?</summary><p>Use the Club100 app to track workouts, fitness assessments and progress over time.</p></details><details><summary>Can I choose my membership duration?</summary><p>Yes. Membership duration and applicable pricing can be selected on the Join page.</p></details></div></div></section>
+<!-- /wp:html -->
 <!-- FINAL CTA -->
 <!-- wp:group {"align":"full","className":"club100-section club100-bg-white","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull club100-section club100-bg-white">
@@ -421,18 +339,18 @@
 			</p>
 
 			<h2>
-				We’ll Help You Choose
+				Still Not Sure Which Plan Is Right for You?
 			</h2>
 
 			<p>
-				Tell us your fitness goal, experience and preferred training style and we’ll help you identify the Club100 option that fits you best.
+				We’ll help you find a fitness membership that suits your goals, lifestyle and budget.
 			</p>
 
 			<a
 				href="/contact/"
 				class="club100-plan-cta"
 			>
-				Find My Best Option
+				Help Me Choose
 			</a>
 
 		</div>
