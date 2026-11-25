@@ -29,7 +29,7 @@ function c100_primary_navigation() {
     $expert = [];
     foreach (c100_expert_services() as $service) $expert[] = [$service->post_title,get_permalink($service)];
     $expert[] = ['Explore All Experts',home_url('/book-an-expert/')];
-    return '<div class="c100-nav-wrap"><button type="button" class="c100-nav-toggle" aria-controls="c100-primary-menu" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button><nav id="c100-primary-menu" class="c100-primary-menu" aria-label="Primary navigation">'.'<div class="c100-fitness-nav">'.c100_nav_link('Fitness',home_url('/#club100-programs')).c100_nav_group('Fitness programs',$fitness).'</div>'.c100_nav_group('Specialised Programs',$wellness).c100_nav_link("Women's Care",home_url('/womens-care/')).c100_nav_group('Book an Expert',$expert).'<a class="c100-nav-mobile-cta" href="'.esc_url(home_url('/#club100-programs')).'">Get Started</a></nav></div>';
+    return '<div class="c100-nav-wrap"><button type="button" class="c100-nav-toggle" aria-controls="c100-primary-menu" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button><nav id="c100-primary-menu" class="c100-primary-menu" aria-label="Primary navigation">'.'<div class="c100-fitness-nav">'.c100_nav_link('Fitness',home_url('/#club100-programs')).c100_nav_group('Fitness programs',$fitness).'</div>'.c100_nav_group('Specialised Programs',$wellness).c100_nav_link("Women's Care",home_url('/womens-care/')).c100_nav_group('Book an Expert',$expert).c100_nav_link('Corporate Wellness',home_url('/corporate/')).'</nav></div>';
 }
 add_shortcode('c100_primary_navigation','c100_primary_navigation');
 
