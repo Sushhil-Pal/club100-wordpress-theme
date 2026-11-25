@@ -8199,3 +8199,37 @@ footer.wp-block-template-part a:hover {
 .c100-corp-hero:after{background:linear-gradient(90deg,#102b43 0%,rgba(16,43,67,.94) 24%,rgba(16,43,67,.72) 42%,rgba(16,43,67,.12) 75%,transparent 100%);}
 @media(max-width:1000px) and (min-width:701px){.c100-corp-hero-copy > *{max-width:53%;}.c100-corp-hero-copy .c100-corp-actions{max-width:55%;}}
 @media(max-width:700px){.c100-corp.c100-corp-hero{display:block;min-height:0;padding:0;}.c100-corp-hero > picture{position:relative;inset:auto;width:100%;z-index:auto;}.c100-corp-hero > picture > img{height:clamp(230px,66vw,390px);object-position:center 76%;}.c100-corp-hero > .c100-corp-hero-copy{padding:24px 20px 30px;}.c100-corp-hero-copy > *,.c100-corp-hero-copy .c100-corp-actions{max-width:100%;}.c100-corp-hero:after{display:none;}}
+
+/* Phase 11 — About Club100, scoped */
+.c100-about{box-sizing:border-box;padding:56px 24px;background:#fff;color:#123650;margin-block-start:0!important}.c100-about *{box-sizing:border-box}.c100-about-wrap{max-width:1160px;margin-inline:auto}.c100-about-center{text-align:center}.c100-about h1{font-size:clamp(32px,4vw,54px);line-height:1.12;margin:12px auto 20px;max-width:850px;color:inherit}.c100-about h2{font-size:clamp(25px,3vw,36px);line-height:1.2;color:inherit;margin:10px auto 18px;max-width:850px}.c100-about h3{font-size:19px;margin:10px 0;color:#123650}.c100-about p{line-height:1.6;margin:0 0 12px}.c100-about .c100-about-kicker{font-size:12px;font-weight:700;letter-spacing:.09em;color:#1769b5}.c100-about-dark{background:#12395b;color:white}.c100-about-dark .c100-about-kicker{color:#c7e4ff}.c100-about-lead{max-width:740px;margin:0 auto 18px!important;font-size:18px}.c100-about-trust{font-weight:600}.c100-about-band{background:#eff6fb}.c100-about-grid{display:grid;gap:16px;margin-top:26px}.c100-about-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.c100-about-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.c100-about-grid article{background:white;border:1px solid #dae5ee;border-radius:12px;padding:22px;min-width:0}.c100-about-grid article p{color:#52677a;font-size:15px;margin:0}.c100-about-grid article span{color:#1769b5;font-size:24px;font-weight:700}.c100-about-method article{border:0;padding:12px}.c100-about-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}.c100-about-actions a{display:inline-block;background:white;color:#123650;border:1px solid white;border-radius:6px;padding:12px 18px;font-weight:600;text-decoration:none}.c100-about-actions a.outline{background:transparent;color:white}.c100-about-actions a:focus-visible{outline:3px solid #9bd0ff;outline-offset:3px}@media(max-width:900px){.c100-about-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.c100-about{padding:34px 18px}.c100-about-grid.two{grid-template-columns:1fr}.c100-about-grid article{padding:16px}.c100-about-actions{flex-direction:column}.c100-about-lead{font-size:16px}}@media(max-width:360px){.c100-about-grid.four{grid-template-columns:1fr}}
+
+/* Phase 11.1 — contact layout only */
+.c100-contact-compact-hero.club100-contact-hero{padding-block:clamp(28px,4vw,52px);margin-block-start:0!important}.c100-contact-compact-hero .club100-contact-hero-inner{max-width:760px;margin-inline:auto;text-align:center}.c100-contact-compact-hero h1{margin:8px 0 12px;font-size:clamp(30px,4vw,46px);line-height:1.15}.c100-contact-compact-hero .club100-contact-hero-intro{margin:0 auto}.c100-contact-direct,.c100-contact-enquiry{padding-block:clamp(28px,4vw,48px);margin-block-start:0!important}.c100-contact-direct .club100-contact-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.c100-contact-direct .club100-contact-option-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;overflow-wrap:anywhere;padding:22px 16px;min-height:0}.c100-contact-direct .club100-contact-option-icon{display:grid;place-items:center;width:46px;height:46px;background:#e7f1fc;color:#1769b5;border-radius:12px;margin:0 auto 8px}.c100-contact-direct svg,.c100-contact-topics svg{width:24px;height:24px;flex:none}.c100-contact-direct .c100-contact-whatsapp .club100-contact-option-icon{background:#e7f6ed;color:#167444}.c100-contact-direct .c100-contact-whatsapp span{color:#167444}.c100-contact-enquiry .club100-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(20px,4vw,48px)}.c100-contact-enquiry .club100-contact-copy,.c100-contact-enquiry .club100-contact-form-card{min-width:0}.c100-contact-enquiry .club100-contact-topics{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}.c100-contact-enquiry .club100-contact-topics li{display:flex;align-items:center;gap:12px;color:#123650;font-weight:600;line-height:1.45}.c100-contact-topics svg{color:#1769b5}.c100-contact-direct a:focus-visible{outline:3px solid #1769b5;outline-offset:3px}@media(max-width:700px){.c100-contact-direct .club100-contact-options-grid,.c100-contact-enquiry .club100-contact-grid{grid-template-columns:1fr}.c100-contact-direct .club100-contact-option-card{padding:16px}.c100-contact-enquiry .club100-contact-topics{gap:12px}}
+
+/* Phase 11.2 — constrain enquiry topic SVGs */
+.c100-contact-enquiry .club100-contact-topics > li > svg {
+  display: block;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  flex: 0 0 22px !important;
+  color: #1769b5;
+}
+.c100-contact-enquiry .club100-contact-topics > li > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Phase 11.3 — email and enquiry only */
+.c100-contact-enquiry { background: #fff; }
+.c100-contact-enquiry .c100-contact-email { display:flex; align-items:center; gap:14px; margin-top:28px; padding-top:22px; border-top:1px solid #dbe6ef; }
+.c100-contact-enquiry .c100-contact-email > svg { display:block; width:24px!important; height:24px!important; min-width:24px!important; max-width:24px!important; flex:0 0 24px!important; color:#1769b5; }
+.c100-contact-enquiry .c100-contact-email > div { min-width:0; }
+.c100-contact-enquiry .c100-contact-email h3 { font-size:16px; margin:0 0 5px; color:#123650; }
+.c100-contact-enquiry .c100-contact-email a { color:#1769b5; font-weight:600; overflow-wrap:anywhere; }
+.c100-contact-enquiry .c100-contact-email a:focus-visible { outline:2px solid #1769b5; outline-offset:3px; }
+.c100-contact-enquiry .club100-contact-topics > li > svg { width:22px!important; height:22px!important; flex:0 0 22px!important; }

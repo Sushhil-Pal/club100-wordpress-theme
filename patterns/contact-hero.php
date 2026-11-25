@@ -7,8 +7,8 @@
  */
 ?>
 
-<!-- wp:group {"align":"full","className":"club100-section-lg club100-bg-white club100-contact-hero","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull club100-section-lg club100-bg-white club100-contact-hero">
+<!-- wp:group {"align":"full","className":"club100-section club100-bg-blue-light club100-contact-hero c100-contact-compact-hero","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull club100-section club100-bg-blue-light club100-contact-hero c100-contact-compact-hero">
 
 	<div class="club100-container">
 
@@ -19,13 +19,11 @@
 			</p>
 
 			<h1>
-				Let’s Talk About Your Fitness Goals
+				How Can We Help You?
 			</h1>
 
 			<p class="club100-contact-hero-intro">
-				Whether you’re interested in a fitness assessment, a society
-				program, a corporate program or simply want to know more about
-				Club100, we’d be happy to hear from you.
+				Have questions about fitness memberships, specialised wellness, expert services or your Club100 account? We’re here to help.
 			</p>
 
 		</div>
