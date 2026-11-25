@@ -1,6 +1,7 @@
 <?php
 /** Shared navigation and specialised program directory. */
 if (!defined('ABSPATH')) exit;
+require_once __DIR__.'/expert-directory.php';
 
 function c100_specialised_pages($women = false) {
     $parent = get_page_by_path('wellness');
@@ -26,7 +27,7 @@ function c100_primary_navigation() {
     foreach (c100_specialised_pages() as $page) $wellness[] = [$page->post_title,get_permalink($page)];
     $wellness[] = ['Explore All Specialised Programs',home_url('/wellness/')];
     $expert = [];
-    foreach (['Personal Yoga'=>'yoga','Dietitian Consultation'=>'nutrition','Personal Fitness Training'=>'fitness-coach','Face Yoga Session'=>'face-yoga'] as $label=>$anchor) $expert[] = [$label,home_url('/book-an-expert/#'.$anchor)];
+    foreach (c100_expert_services() as $service) $expert[] = [$service->post_title,get_permalink($service)];
     $expert[] = ['Explore All Experts',home_url('/book-an-expert/')];
     return '<div class="c100-nav-wrap"><button type="button" class="c100-nav-toggle" aria-controls="c100-primary-menu" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">☰</span></button><nav id="c100-primary-menu" class="c100-primary-menu" aria-label="Primary navigation">'.'<div class="c100-fitness-nav">'.c100_nav_link('Fitness',home_url('/#club100-programs')).c100_nav_group('Fitness programs',$fitness).'</div>'.c100_nav_group('Specialised Programs',$wellness).c100_nav_link("Women's Care",home_url('/womens-care/')).c100_nav_group('Book an Expert',$expert).'<a class="c100-nav-mobile-cta" href="'.esc_url(home_url('/#club100-programs')).'">Get Started</a></nav></div>';
 }
