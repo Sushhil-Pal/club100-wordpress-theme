@@ -142,6 +142,6 @@ add_action('template_redirect', function () {
     if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET','HEAD'], true)) return;
     $query = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
     $target = home_url('/') . ($query ? '?' . $query : '') . '#club100-programs';
-    wp_safe_redirect($target, 302);
+    wp_safe_redirect($target, get_option('blog_public') ? 301 : 302);
     exit;
 }, 2);
