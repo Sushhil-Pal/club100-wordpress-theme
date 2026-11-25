@@ -26,11 +26,11 @@ function club100_seo_text($value) {
 function club100_get_page_meta() {
     $rows = [
         'home'=>['Online Fitness – Strength, Yoga & Cardio at Home | Club100','Strength, Yoga and Cardio in one fitness membership. Train from home with guided workouts, live sessions and measurable progress. From ₹499/month, paid annually.','club100-home.jpg'],
-        'ways-to-train'=>['Online Fitness Memberships & Plans | Club100','Compare Self, Group, Group Plus, Focus and Coach fitness memberships. Choose the training guidance that suits your goals, lifestyle and budget.','club100-home.jpg'],
+        'ways-to-train'=>['Online Fitness Memberships & Plans | Club100','Compare Self, Group, Group Plus, Focus and Coach fitness memberships. Choose the training guidance that suits your goals, lifestyle and budget.','club100-ways-to-train.jpg'],
         'join'=>['Complete Your Fitness Enrolment | Club100','Choose your membership duration and review your Club100 fitness enrolment.','club100-home.jpg'],
-        'wellness'=>['Online Specialised Wellness Programs | Club100','Explore upcoming guided wellness programs for facial movement, metabolic wellness, women’s wellness and personalised nutrition from home.','club100-social-default.jpg'],
-        'womens-care'=>["Women's Fitness & Wellness Programs | Club100",'Explore women’s fitness memberships and upcoming PCOS lifestyle support, prenatal and postnatal wellness, and nutrition guidance.','club100-social-default.jpg'],
-        'book-an-expert'=>['Personal Fitness & Wellness Experts Online | Club100','Explore upcoming one-on-one online yoga, dietitian, fitness coaching and face yoga services from Club100.','club100-social-default.jpg'],
+        'wellness'=>['Online Specialised Wellness Programs | Club100','Explore upcoming guided wellness programs for facial movement, metabolic wellness, women’s wellness and personalised nutrition from home.','club100-wellness.jpg'],
+        'womens-care'=>["Women's Fitness & Wellness Programs | Club100",'Explore women’s fitness memberships and upcoming PCOS lifestyle support, prenatal and postnatal wellness, and nutrition guidance.','club100-womens-care.jpg'],
+        'book-an-expert'=>['Personal Fitness & Wellness Experts Online | Club100','Explore upcoming one-on-one online yoga, dietitian, fitness coaching and face yoga services from Club100.','club100-experts.jpg'],
         'corporate'=>['Corporate Wellness & Employee Wellness Wallet | Club100','Empower employees with flexible wellness benefits through the Club100 Employee Wallet, online fitness memberships and corporate wellness programs.','club100-corporate.jpg'],
         'about'=>['About Club100 – Accessible Fitness & Wellness','Discover our mission to make fitness and wellness accessible, affordable, personalised and measurable.','club100-about.jpg'],
         'contact'=>['Contact Club100 – Enquiries & Member Support','Contact Club100 for fitness memberships, specialised wellness, expert services, corporate wellness and member support.','club100-contact.jpg'],
@@ -49,9 +49,6 @@ function club100_get_page_meta() {
     if (isset($rows[$key])) {
         [$title,$description,$file] = $rows[$key];
         $image = club100_seo_image('/assets/images/social/'.$file) ?: $fallback;
-        if ($key === 'womens-care') $image = club100_seo_image('/assets/images/womens-care/hero.webp') ?: $image;
-        if ($key === 'wellness') $image = club100_seo_image('/assets/images/categories/wellness.webp') ?: $image;
-        if ($key === 'book-an-expert') $image = club100_seo_image('/assets/images/banners/expert-services-banner.webp') ?: $image;
         return compact('title','description','image');
     }
     if (is_singular() && $post instanceof WP_Post) return ['title'=>club100_seo_text(get_the_title($post)).' | Club100','description'=>club100_seo_text($post->post_excerpt),'image'=>$fallback];
