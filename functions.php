@@ -92,7 +92,6 @@ function club100_enqueue_self_trial_offer() {
     wp_enqueue_script('club100-self-trial-offer', $uri . $js, array(), filemtime($base . $js), true);
     wp_add_inline_script('club100-self-trial-offer', 'window.club100TrialOfferConfig = ' . wp_json_encode(array(
         'isHome' => is_front_page(),
-        'pwaUrl' => 'https://app.club100.fit/register?next=%2Ffree-assessment',
     )) . ';', 'before');
 }
 add_action('wp_enqueue_scripts', 'club100_enqueue_self_trial_offer');

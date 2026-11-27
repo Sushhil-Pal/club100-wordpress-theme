@@ -97,12 +97,12 @@
 				<div class="club100-plan-capacity">Self-guided</div>
 
 				<div class="club100-plan-price">
-					<span class="club100-plan-price-prefix">From</span>
+					<span class="club100-plan-price-prefix" hidden>From</span>
 					<div class="club100-plan-price-main">
-						<strong>₹499</strong>
-						<span>/month</span>
+						<strong>—</strong>
+						<span hidden>/month</span>
 					</div>
-					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
+					<small class="club100-plan-price-note">Checking availability…</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -115,7 +115,7 @@
 					<li>Self-assessment</li>
 				</ul>
 
-				<a class="club100-plan-cta" data-plan="self" href="/#club100-programs">
+				<a class="club100-plan-cta" data-plan="self" aria-disabled="true" tabindex="-1">
 					Choose Self
 				</a>
 
@@ -136,12 +136,12 @@
 				</div>
 
 				<div class="club100-plan-price">
-					<span class="club100-plan-price-prefix">From</span>
+					<span class="club100-plan-price-prefix" hidden>From</span>
 					<div class="club100-plan-price-main">
-						<strong>₹899</strong>
-						<span>/month</span>
+						<strong>—</strong>
+						<span hidden>/month</span>
 					</div>
-					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
+					<small class="club100-plan-price-note">Checking availability…</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -154,7 +154,7 @@
 					<li>Regular fitness journey guidance</li>
 				</ul>
 
-				<a class="club100-plan-cta" data-plan="group" href="/#club100-programs">
+				<a class="club100-plan-cta" data-plan="group" aria-disabled="true" tabindex="-1">
 					Choose Group
 				</a>
 
@@ -175,12 +175,12 @@
 				</div>
 
 				<div class="club100-plan-price">
-					<span class="club100-plan-price-prefix">From</span>
+					<span class="club100-plan-price-prefix" hidden>From</span>
 					<div class="club100-plan-price-main">
-						<strong>₹1,199</strong>
-						<span>/month</span>
+						<strong>—</strong>
+						<span hidden>/month</span>
 					</div>
-					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
+					<small class="club100-plan-price-note">Checking availability…</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -193,7 +193,7 @@
 					<li>More form and technique feedback</li>
 				</ul>
 
-				<a class="club100-plan-cta" data-plan="group-plus" href="/#club100-programs">
+				<a class="club100-plan-cta" data-plan="group-plus" aria-disabled="true" tabindex="-1">
 					Choose Group Plus
 				</a>
 
@@ -214,12 +214,12 @@
 				</div>
 
 				<div class="club100-plan-price">
-					<span class="club100-plan-price-prefix">From</span>
+					<span class="club100-plan-price-prefix" hidden>From</span>
 					<div class="club100-plan-price-main">
-						<strong>₹1,899</strong>
-						<span>/month</span>
+						<strong>—</strong>
+						<span hidden>/month</span>
 					</div>
-					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
+					<small class="club100-plan-price-note">Checking availability…</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -232,7 +232,7 @@
 					<li>Frequent technique correction and feedback</li>
 				</ul>
 
-				<a class="club100-plan-cta" data-plan="focus" href="/#club100-programs">
+				<a class="club100-plan-cta" data-plan="focus" aria-disabled="true" tabindex="-1">
 					Choose Focus
 				</a>
 
@@ -253,12 +253,12 @@
 				</div>
 
 				<div class="club100-plan-price">
-					<span class="club100-plan-price-prefix">From</span>
+					<span class="club100-plan-price-prefix" hidden>From</span>
 					<div class="club100-plan-price-main">
-						<strong>₹2,899</strong>
-						<span>/month</span>
+						<strong>—</strong>
+						<span hidden>/month</span>
 					</div>
-					<small class="club100-plan-price-note">monthly equivalent, paid annually</small>
+					<small class="club100-plan-price-note">Checking availability…</small>
 				</div>
 
 				<p class="club100-plan-summary">
@@ -271,7 +271,7 @@
 					<li>Enhanced progress reviews</li>
 				</ul>
 
-				<a class="club100-plan-cta" data-plan="coach" href="/#club100-programs">
+				<a class="club100-plan-cta" data-plan="coach" aria-disabled="true" tabindex="-1">
 					Choose Coach
 				</a>
 
@@ -361,121 +361,72 @@ $formats = array(
 <!-- /wp:group -->
 
 
+<style>
+.c100-membership-selection .club100-plan-cta[aria-disabled="true"],
+.c100-membership-selection .club100-plan-cta[aria-disabled="true"]:hover,
+.c100-membership-selection .club100-plan-cta[aria-disabled="true"]:focus {
+  background: #e5e7eb !important;
+  border-color: #e5e7eb !important;
+  color: #667085 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: not-allowed !important;
+  text-decoration: none !important;
+}
+</style>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-
-	const params = new URLSearchParams(window.location.search);
-
-	const selectedProgram = params.get('program');
-
-
-	const programs = {
-        'general-fitness': 'Everyday Fitness',
-        'weight-management': 'Weight Management',
-        'active-50': 'Active 50+',
-        'sports-fitness': 'Sports Fitness',
-        'performance-training': 'Performance Training'
-    };
-
-
-	const programName = programs[selectedProgram];
-
-
-	/*
-	 * Direct visit to /ways-to-train/
-	 *
-	 * Keep the generic hero.
-	 */
-	if (!programName) {
-		return;
-	}
-
-
-	/*
-	 * Program has already been selected.
-	 *
-	 * Hide the generic hero content and make
-	 * the selected program the main hero.
-	 */
-
-	const genericHero = document.querySelector(
-		'.club100-training-options-generic'
-	);
-
-	const selectedBox = document.querySelector(
-		'.club100-selected-program'
-	);
-
-	const selectedName = document.querySelector(
-		'.club100-selected-program-name'
-	);
-
-
-	if (genericHero) {
-
-		genericHero.style.display = 'none';
-
-	}
-
-
-	if (
-		selectedBox &&
-		selectedName
-	) {
-
-		selectedName.textContent = programName;
-
-		selectedBox.hidden = false;
-
-	}
-
-
-	/*
-	 * Carry the selected program and plan
-	 * to the next step.
-	 */
-
-	document
-		.querySelectorAll('.club100-plan-cta')
-		.forEach(function (link) {
-
-			const plan =
-				link.dataset.plan || '';
-
-
-			/*
-			 * Only the five standard online-plan CTAs carry
-			 * data-plan. Generic/contact CTAs are ignored.
-			 */
-			if (!plan) {
-				return;
-			}
-
-
-			const url =
-				new URL(
-					'/join/',
-					window.location.origin
-				);
-
-
-			url.searchParams.set(
-				'program',
-				selectedProgram
-			);
-
-
-			url.searchParams.set(
-				'plan',
-				plan
-			);
-
-
-			link.href =
-				url.pathname +
-				url.search;
-
-		});
-
-});
+(function () {
+  function init() {
+    const selected = new URLSearchParams(location.search).get('program');
+    const cards = Array.from(document.querySelectorAll('.c100-membership-selection .club100-plan-cta[data-plan]'));
+    if (!cards.length) return;
+    const base = ['localhost','127.0.0.1'].includes(location.hostname) ? 'http://club100.local:8000' : 'https://erp.club100.fit';
+    const money = new Intl.NumberFormat('en-IN', {style:'currency', currency:'INR', maximumFractionDigits:2, minimumFractionDigits:0});
+    const labels = new Map(cards.map(link => [link, link.textContent.trim()]));
+    function disable(link, note) {
+      const card = link.closest('.club100-plan-card');
+      link.removeAttribute('href'); link.setAttribute('aria-disabled','true'); link.tabIndex = -1;
+      link.textContent = note === 'Checking availability…' ? 'Checking availability…' : 'Currently unavailable';
+      card.querySelector('.club100-plan-price-main strong').textContent = '—';
+      card.querySelector('.club100-plan-price-main span').hidden = true;
+      card.querySelector('.club100-plan-price-prefix').hidden = true;
+      card.querySelector('.club100-plan-price-note').textContent = note;
+    }
+    cards.forEach(link => { link.addEventListener('click', e => {if (link.getAttribute('aria-disabled') === 'true') e.preventDefault();}); disable(link,'Checking availability…'); });
+    async function load() {
+      try {
+        const response = await fetch(base + '/api/method/club100_core.api.program_catalogue.website_catalogue', {credentials:'omit',cache:'no-store'});
+        if (!response.ok) throw Error('catalogue');
+        const {message} = await response.json();
+        if (!message || message.version !== 1 || message.channel !== 'website' || message.currency !== 'INR' || !Array.isArray(message.offerings)) throw Error('catalogue');
+        const all = message.offerings.filter(o => o.published === true);
+        const program = selected && all.find(o => o.program.code === selected);
+        if (selected && program) {
+          document.querySelector('.club100-training-options-generic').style.display = 'none';
+          document.querySelector('.club100-selected-program-name').textContent = program.program.name;
+          document.querySelector('.club100-selected-program').hidden = false;
+        }
+        cards.forEach(link => {
+          const card = link.closest('.club100-plan-card');
+          const matching = all.filter(o => o.plan.code === link.dataset.plan && (!selected || o.program.code === selected));
+          const choices = matching.filter(o => o.checkoutAvailable === true).flatMap(o => o.offers.filter(p => Number.isFinite(p.monthlyEquivalent) && p.monthlyEquivalent > 0 && Number.isFinite(p.amountPayable) && p.amountPayable > 0 && [1,3,6,12].includes(p.durationMonths)));
+          if (!choices.length) { disable(link, matching.length ? 'Currently unavailable' : 'Not offered for this program'); return; }
+          const best = choices.reduce((a,b) => b.monthlyEquivalent < a.monthlyEquivalent ? b : a);
+          card.querySelector('.club100-plan-price-main strong').textContent = money.format(best.monthlyEquivalent);
+          card.querySelector('.club100-plan-price-main span').hidden = false;
+          card.querySelector('.club100-plan-price-prefix').hidden = false;
+          card.querySelector('.club100-plan-price-note').textContent = 'Monthly equivalent, paid for ' + best.durationMonths + (best.durationMonths === 1 ? ' month' : ' months') + (selected ? '' : '; varies by program');
+          const url = new URL('/join/',location.origin);
+          if (selected) {url.searchParams.set('program',selected); url.searchParams.set('plan',link.dataset.plan);}
+          link.href = selected ? url.pathname + url.search : '/#club100-programs';
+          link.removeAttribute('aria-disabled'); link.removeAttribute('tabindex');
+          link.textContent = labels.get(link);
+        });
+      } catch (_) { cards.forEach(link => disable(link,'Pricing temporarily unavailable. Please refresh.')); }
+    }
+    load();
+    window.addEventListener('pageshow', e => {if(e.persisted) {cards.forEach(link => disable(link,'Checking availability…')); load();}});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script>

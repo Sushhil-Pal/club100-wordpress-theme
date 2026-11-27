@@ -13,7 +13,8 @@
     : '';
 
   function appLink() {
-    const url = new URL('https://app.club100.fit/register');
+    const local = ['localhost', '127.0.0.1', 'club100.local'].includes(window.location.hostname);
+    const url = new URL(local ? 'http://club100.local:5173/register' : 'https://app.club100.fit/register');
     url.searchParams.set('next', '/free-trial');
     if (eligibleProgram) url.searchParams.set('program', eligibleProgram);
     return url.href;

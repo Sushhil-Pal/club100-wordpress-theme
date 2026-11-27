@@ -16,6 +16,7 @@
 
 			<!-- LEFT: FORM -->
 			<div class="club100-join-main">
+                <header class="club100-join-heading">
 
 				<p class="club100-eyebrow">
 					JOIN CLUB100
@@ -26,9 +27,10 @@
 				</h1>
 
 				<p class="club100-join-intro">
-					Choose your membership duration, then tell us a little about yourself. You'll review everything before proceeding to payment.
+					Choose your membership and enter your details. Review everything before payment.
 				</p>
 
+                </header>
 
 				<form
 					id="club100-join-form"
@@ -36,7 +38,18 @@
 					novalidate
 				>
 
-					<!-- MEMBERSHIP DURATION -->
+					<div class="club100-join-field club100-choice-field">
+                        <div class="club100-choice-row"><label for="club100-program-choice">Fitness Program</label><button type="button" class="club100-change-choice" id="club100-program-change" aria-controls="club100-program-choice" hidden>Change</button></div>
+                        <strong class="club100-chosen-value" id="club100-program-chosen" hidden></strong>
+                        <select id="club100-program-choice" disabled></select>
+                    </div>
+                    <div class="club100-join-field club100-choice-field">
+                        <div class="club100-choice-row"><label for="club100-plan-choice">Membership Plan</label><button type="button" class="club100-change-choice" id="club100-plan-change" aria-controls="club100-plan-choice" hidden>Change</button></div>
+                        <strong class="club100-chosen-value" id="club100-plan-chosen" hidden></strong>
+                        <select id="club100-plan-choice" disabled></select>
+                    </div>
+                    <p id="club100-catalogue-status" role="status">Checking membership availability…</p>
+                    <!-- MEMBERSHIP DURATION -->
 					<fieldset class="club100-duration-section">
 
 						<legend>
@@ -44,7 +57,7 @@
 						</legend>
 
 						<p class="club100-duration-intro">
-							Longer memberships offer a lower effective monthly rate.
+							Choose from the available membership durations.
 						</p>
 
 
@@ -65,9 +78,7 @@
 
 										<strong>12 Months</strong>
 
-										<span class="club100-duration-badge club100-duration-badge-best">
-											Best Value
-										</span>
+
 
 									</span>
 
@@ -104,9 +115,7 @@
 
 										<strong>6 Months</strong>
 
-										<span class="club100-duration-badge">
-											Recommended
-										</span>
+
 
 									</span>
 
@@ -295,12 +304,15 @@
 					/>
 
 
-					<button
-						type="submit"
-						class="club100-join-submit"
-					>
-						Review &amp; Continue
-					</button>
+                    <div class="club100-join-action">
+                        <p id="club100-review-hint" class="club100-review-hint" role="status" aria-live="polite" aria-atomic="true">Checking membership availability…</p>
+                        <div class="club100-mobile-total" aria-live="polite">
+                            <span>Payable today</span>
+                            <strong id="club100-mobile-payable">—</strong>
+                            <small id="club100-mobile-duration"></small>
+                        </div>
+                        <button type="submit" disabled aria-describedby="club100-review-hint" class="club100-join-submit">Review &amp; Continue</button>
+                    </div>
 
 					<p class="club100-join-payment-note">
 						No payment will be taken until you review your enrollment.
@@ -493,85 +505,91 @@
 
 	</div>
 
+    <nav class="club100-compact-join-footer" aria-label="Checkout support">
+        <a href="/contact/">Contact us</a><a href="/privacy-policy/">Privacy Policy</a><a href="/disclaimer/">Disclaimer</a>
+    </nav>
 </div>
 <!-- /wp:group -->
 
 
+<style>
+/* Scoped to online enrollment; Society enrollment is unaffected. */
+.club100-join-page:not(.club100-society-join-page) > .club100-container {
+    width: 100%; max-width: 1200px !important; box-sizing: border-box;
+}
+.club100-join-page:not(.club100-society-join-page) .club100-join-layout:not([hidden]) {
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    column-gap: 32px; row-gap: 24px;
+}
+.club100-join-page:not(.club100-society-join-page) .club100-join-main {display: contents;}
+.club100-join-heading {grid-column: 1 / -1; min-width: 0;}
+.club100-join-heading .club100-join-intro {margin-bottom: 0;}
+.club100-join-layout > .club100-join-summary {grid-column: 2; grid-row: 2; min-width: 0;}
+#club100-join-form {grid-column: 1; grid-row: 2; min-width: 0;}
+#club100-join-form select {
+    width: 100%; min-width: 0; min-height: 50px; box-sizing: border-box;
+    padding: 11px 14px; border: 1px solid var(--club100-border);
+    border-radius: var(--club100-radius-sm); background: #fff; color: var(--club100-navy); font: inherit;
+}
+#club100-join-form select:focus {outline: 2px solid var(--club100-blue); outline-offset: 2px;}
+#club100-catalogue-status {margin: 0; font-size: 14px; color: var(--club100-text-muted);}
+#club100-catalogue-status:empty {display: none;}
+#club100-join-form button:disabled {opacity:.5; cursor:not-allowed; pointer-events:none;}
+.club100-join-layout > .club100-join-summary strong {min-width: 0; overflow-wrap: anywhere;}
+@media (max-width: 900px) {
+    .club100-join-page:not(.club100-society-join-page) .club100-join-layout:not([hidden]) {grid-template-columns: minmax(0, 1fr); gap: 24px;}
+    .club100-join-heading {grid-column: 1; grid-row: 1;}
+    #club100-join-form {grid-column: 1; grid-row: 2;}
+    .club100-join-layout > .club100-join-summary {grid-column: 1; grid-row: 3; order: 0; position: static;}
+}
+/* Compact online checkout; do not affect Society or global navigation. */
+#club100-join-form [hidden] {display:none !important;}
+#club100-join-form .club100-choice-row {display:flex; justify-content:space-between; align-items:center; gap:12px;}
+#club100-join-form .club100-change-choice {background:none; border:0; color:var(--club100-blue); font:inherit; font-size:14px; font-weight:700; padding:4px 0; cursor:pointer; min-height:32px;}
+#club100-join-form .club100-chosen-value {color:var(--club100-navy); font-size:17px; overflow-wrap:anywhere;}
+#club100-join-form .club100-join-action > button {width:100%;}
+.club100-mobile-total {display:none;}
+#club100-join-form .club100-review-hint {margin:0 0 8px; color:#B45309; font-weight:600; font-size:13px; line-height:1.35;}
+#club100-join-form .club100-review-hint:empty {display:none;}
+.club100-compact-join-footer {display:none;}
+@media (max-width:900px) {
+    .club100-join-page:not(.club100-society-join-page) {padding:24px 0 calc(170px + env(safe-area-inset-bottom, 0px));}
+    .club100-join-page:not(.club100-society-join-page) .club100-join-layout:not([hidden]) {gap:14px;}
+    .club100-join-heading h1 {font-size:clamp(25px, 6vw, 34px); margin-bottom:8px;}
+    .club100-join-heading .club100-eyebrow {margin-bottom:6px;}
+    .club100-join-heading .club100-join-intro {font-size:14px; line-height:1.45;}
+    #club100-join-form {padding:16px; gap:12px;}
+    #club100-join-form .club100-join-field {gap:3px;}
+    #club100-join-form .club100-join-field input, #club100-join-form select {min-height:44px; padding:8px 12px; font-size:16px; box-sizing:border-box; scroll-margin-bottom:180px;}
+    #club100-join-form .club100-field-error:empty {display:none;}
+    #club100-join-form .club100-choice-field {padding-bottom:8px; border-bottom:1px solid var(--club100-border);}
+    #club100-join-form .club100-duration-section {padding-bottom:14px; margin-bottom:0;}
+    #club100-join-form .club100-duration-section legend, #club100-join-form .club100-join-details-heading h2 {font-size:17px;}
+    #club100-join-form .club100-duration-intro, #club100-join-form .club100-join-details-heading p {display:none;}
+    #club100-join-form .club100-duration-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:8px;}
+    #club100-join-form .club100-duration-card-inner {min-height:0; height:100%; box-sizing:border-box; padding:10px; gap:2px;}
+    #club100-join-form .club100-duration-card-top > strong {font-size:13px;}
+    #club100-join-form .club100-duration-rate {margin:2px 0;}
+    #club100-join-form .club100-duration-rate strong {font-size:22px;}
+    #club100-join-form .club100-duration-payable, #club100-join-form .club100-duration-saving {font-size:11px; line-height:1.3; margin:2px 0 0;}
+    .club100-join-layout > .club100-join-summary {display:none;}
+    #club100-join-form .club100-join-action {position:fixed; left:0; right:0; bottom:0; z-index:100; background:#fff; border-top:1px solid var(--club100-border); box-shadow:0 -4px 18px rgba(15,42,68,.10); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); box-sizing:border-box;}
+    #club100-join-form .club100-join-action > button {width:auto; flex:0 1 auto; min-height:46px; padding:10px 14px; font-size:14px; white-space:normal;}
+    #club100-join-form .club100-review-hint {flex:0 0 100%; margin:0; font-size:12px;}
+    .club100-mobile-total {display:flex; flex:1; min-width:0; flex-direction:column; gap:2px; color:var(--club100-navy);}
+    .club100-mobile-total > span, .club100-mobile-total > small {font-size:11px; line-height:1.25;}
+    .club100-mobile-total > strong {font-size:23px; line-height:1.15; overflow-wrap:anywhere;}
+    #club100-join-form .club100-join-payment-note {margin:0; font-size:12px;}
+    .club100-compact-join-footer {display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:center; padding:16px 0 0; font-size:12px;}
+    body:has(.club100-join-page:not(.club100-society-join-page)) .club100-footer {display:none;}
+    /* Avoid leaving a checkout bar over the existing review/payment screen. */
+    .club100-join-layout[hidden] {display:none !important;}
+}
+</style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-
-	const programs = {
-		'general-fitness': 'Everyday Fitness',
-		'weight-management': 'Weight Management',
-		'active-50': 'Active 50+',
-		'sports-fitness': 'Sports Fitness',
-		'performance-training': 'Performance Training'
-	};
-
-
-	/*
-	 * Final Club100 customer-facing pricing.
-	 *
-	 * IMPORTANT:
-	 * ERP remains the authoritative source for the payable amount.
-	 * Browser-side pricing is display/review pricing only.
-	 */
-	const plans = {
-
-		'self': {
-			name: 'Self',
-			pricing: {
-				12: 499,
-				6: 599,
-				3: 699,
-				1: 799
-			}
-		},
-
-		'group': {
-			name: 'Group',
-			pricing: {
-				12: 899,
-				6: 999,
-				3: 1099,
-				1: 1299
-			}
-		},
-
-		'group-plus': {
-			name: 'Group Plus',
-			pricing: {
-				12: 1199,
-				6: 1399,
-				3: 1599,
-				1: 1799
-			}
-		},
-
-		'focus': {
-			name: 'Focus',
-			pricing: {
-				12: 1899,
-				6: 2099,
-				3: 2299,
-				1: 2499
-			}
-		},
-
-		'coach': {
-			name: 'Coach',
-			pricing: {
-				12: 2899,
-				6: 3099,
-				3: 3299,
-				1: 3499
-			}
-		}
-
-	};
-
+document.addEventListener('DOMContentLoaded', async function () {
 
 	const durations = {
 		12: '12 Month Membership',
@@ -586,37 +604,11 @@ document.addEventListener('DOMContentLoaded', function () {
 			window.location.search
 		);
 
-	const programKey =
-		params.get('program');
-
-	const planKey =
-		params.get('plan');
-
-
-	/*
-	 * Invalid combinations should never silently proceed.
-	 */
-	if (
-		!programKey ||
-		!planKey ||
-		!programs[programKey] ||
-		!plans[planKey]
-	) {
-
-		window.location.href =
-			'/ways-to-train/';
-
-		return;
-	}
-
-
-	const selectedProgram =
-		programs[programKey];
-
-	const selectedPlan =
-		plans[planKey];
-
-
+	let programKey = params.get('program');
+	let planKey = params.get('plan');
+	let selectedProgram = '';
+	let selectedPlan = {name:'', pricing:{}, totals:{}};
+	let offerings = [];
 	/*
 	 * ERP endpoint.
 	 *
@@ -671,7 +663,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			return (
 				'₹' +
-				amount.toLocaleString('en-IN')
+				amount.toLocaleString('en-IN', {maximumFractionDigits:2})
 			);
 
 		};
@@ -702,8 +694,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				selectedPlan.pricing[durationMonths];
 
 			const amountPayable =
-				monthlyEquivalent *
-				durationMonths;
+				selectedPlan.totals[durationMonths];
 
 			return {
 				durationMonths: durationMonths,
@@ -714,110 +705,117 @@ document.addEventListener('DOMContentLoaded', function () {
 		};
 
 
-	/*
-	 * Hidden values.
-	 */
-	document.getElementById(
-		'club100-program'
-	).value = programKey;
-
-	document.getElementById(
-		'club100-plan'
-	).value = planKey;
-
-
-	/*
-	 * Populate the four duration cards for the selected plan.
-	 */
-	Object.keys(
-		selectedPlan.pricing
-	).forEach(
-		function (duration) {
-
-			const durationMonths =
-				Number(duration);
-
-			const monthlyEquivalent =
-				selectedPlan.pricing[durationMonths];
-
-			const amountPayable =
-				monthlyEquivalent *
-				durationMonths;
-
-			const monthlyReference =
-				selectedPlan.pricing[1] *
-				durationMonths;
-
-			const savings =
-				monthlyReference -
-				amountPayable;
-
-
-			const monthlyTarget =
-				document.querySelector(
-					'[data-duration-monthly="' +
-					durationMonths +
-					'"]'
-				);
-
-			const payableTarget =
-				document.querySelector(
-					'[data-duration-payable="' +
-					durationMonths +
-					'"]'
-				);
-
-			const savingTarget =
-				document.querySelector(
-					'[data-duration-saving="' +
-					durationMonths +
-					'"]'
-				);
-
-
-			if (monthlyTarget) {
-
-				monthlyTarget.textContent =
-					formatRupees(
-						monthlyEquivalent
-					);
-
-			}
-
-
-			if (payableTarget) {
-
-				payableTarget.textContent =
-					formatRupees(
-						amountPayable
-					);
-
-			}
-
-
-			if (
-				savingTarget &&
-				savings > 0
-			) {
-
-				savingTarget.textContent =
-					'Save ' +
-					formatRupees(
-						savings
-					) +
-					' vs monthly';
-
-			}
-
-		}
-	);
-
+	const programChoice = document.getElementById('club100-program-choice');
+    const planChoice = document.getElementById('club100-plan-choice');
+    const status = document.getElementById('club100-catalogue-status');
+    const submit = document.querySelector('#club100-join-form button[type="submit"]');
+    document.getElementById('club100-join-form').addEventListener('submit', e => {if (submit.disabled) e.preventDefault();});
+    const radios = Array.from(document.querySelectorAll('input[name="membership_duration"]'));
+    const details = ['name','mobile','email'].map(id => document.getElementById('club100-'+id));
+    let catalogueState = 'loading';
+    const reviewHint = document.getElementById('club100-review-hint');
+    const missingDetails = () => {
+        const missing = [];
+        if (details[0].value.trim().length < 2) missing.push('full name');
+        if (!/^[0-9]{7,15}$/.test(details[1].value.replace(/\D/g,''))) missing.push('valid mobile number');
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(details[2].value.trim()) || !details[2].checkValidity()) missing.push('valid email address');
+        return missing;
+    };
+    const validDetails = () => missingDetails().length === 0;
+    function syncSubmit() {
+        const available = radios.some(r => r.checked && !r.disabled) && Number.isFinite(getPricing().amountPayable);
+        const missing = missingDetails();
+        submit.disabled = catalogueState !== 'ready' || !available || missing.length > 0;
+        let message = '';
+        if (catalogueState === 'loading') message = 'Checking membership availability…';
+        else if (catalogueState === 'error') message = 'Pricing is temporarily unavailable. Please refresh the page.';
+        else if (!available) message = 'Select an available program, plan and duration to continue.';
+        else if (missing.length) message = 'Please enter your ' + (missing.length === 1 ? missing[0] : missing.slice(0,-1).join(', ') + ' and ' + missing[missing.length-1]) + ' to continue.';
+        if (reviewHint.textContent !== message) reviewHint.textContent = message;
+    }
+    details.forEach(el => el.addEventListener('input', () => {
+        document.getElementById('club100-enrollment-id').value = '';
+        syncSubmit();
+    }));
+    function choiceState(key, collapse) {
+        const select = document.getElementById('club100-'+key+'-choice');
+        const chosen = document.getElementById('club100-'+key+'-chosen');
+        const change = document.getElementById('club100-'+key+'-change');
+        const hasValue = !!select.value;
+        select.hidden = hasValue && collapse;
+        chosen.hidden = !select.hidden;
+        chosen.textContent = hasValue ? select.selectedOptions[0].textContent : '';
+        change.hidden = !hasValue;
+        change.textContent = select.hidden ? 'Change' : 'Done';
+        change.setAttribute('aria-expanded', String(!select.hidden));
+    }
+    for (const key of ['program','plan']) {
+        document.getElementById('club100-'+key+'-change').addEventListener('click', () => {
+            const select = document.getElementById('club100-'+key+'-choice');
+            const opening = select.hidden;
+            choiceState(key, !opening);
+            if (opening) select.focus();
+        });
+    }
+    function options(select, rows, wanted) {
+        select.replaceChildren(new Option('Select an option', ''));
+        for (const row of rows) select.add(new Option(row.name, row.code));
+        select.value = rows.some(r => r.code === wanted) ? wanted : '';
+        select.disabled = !rows.length;
+    }
+    function renderSelection() {
+        programKey = programChoice.value;
+        planKey = planChoice.value;
+        const offer = offerings.find(o => o.program.code === programKey && o.plan.code === planKey);
+        selectedProgram = offer ? offer.program.name : '';
+        selectedPlan = {name:offer ? offer.plan.name : '', pricing:{}, totals:{}};
+        if (offer && offer.checkoutAvailable === true) for (const p of offer.offers) {
+            if ([1,3,6,12].includes(p.durationMonths) && Number.isFinite(p.monthlyEquivalent) && p.monthlyEquivalent > 0 && Number.isFinite(p.amountPayable) && p.amountPayable > 0) {
+                selectedPlan.pricing[p.durationMonths] = p.monthlyEquivalent;
+                selectedPlan.totals[p.durationMonths] = p.amountPayable;
+            }
+        }
+        for (const radio of radios) {
+            const m = Number(radio.value), available = !!selectedPlan.pricing[m];
+            radio.disabled = !available;
+            radio.closest('label').style.display = available ? '' : 'none';
+            if (!available) radio.checked = false;
+            const rate = document.querySelector(`[data-duration-monthly="${m}"]`);
+            const total = document.querySelector(`[data-duration-payable="${m}"]`);
+            const saving = document.querySelector(`[data-duration-saving="${m}"]`);
+            rate.textContent = available ? formatRupees(selectedPlan.pricing[m]) : '—';
+            total.textContent = available ? formatRupees(selectedPlan.totals[m]) : '—';
+            const saved = selectedPlan.totals[1] * m - selectedPlan.totals[m];
+            if (saving) saving.textContent = saved > 0 ? 'Save ' + formatRupees(saved) + ' vs monthly' : '';
+        }
+        if (!radios.some(r => r.checked && !r.disabled)) {
+            const first = radios.find(r => !r.disabled); if (first) first.checked = true;
+        }
+        const unavailable = !radios.some(r => r.checked && !r.disabled);
+        status.textContent = unavailable ? (offer ? 'This membership is currently unavailable. Please choose another plan or program.' : 'Please select a fitness program and membership plan.') : '';
+        document.getElementById('club100-program').value = programKey;
+        document.getElementById('club100-plan').value = planKey;
+        choiceState('program', true);
+        choiceState('plan', true);
+        updateSelection();
+    }
+    function renderPlans(wanted) {
+        options(planChoice, offerings.filter(o => o.program.code === programChoice.value).map(o => o.plan), wanted);
+        renderSelection();
+    }
 
 	const updateSelection =
 		function () {
 
-			const pricing =
-				getPricing();
+			const pricing = getPricing();
+            if (!Number.isFinite(pricing.amountPayable)) {
+                for (const id of ['program','plan','duration','monthly','payable']) document.getElementById('club100-summary-'+id).textContent = '—';
+                for (const id of ['duration-months','monthly-equivalent','amount-payable','enrollment-id']) document.getElementById('club100-'+id).value = '';
+                document.getElementById('club100-mobile-payable').textContent = '—';
+                document.getElementById('club100-mobile-duration').textContent = '';
+                syncSubmit();
+                return;
+            }
 
 			document.getElementById(
 				'club100-enrollment-id'
@@ -878,6 +876,9 @@ document.addEventListener('DOMContentLoaded', function () {
 				'club100-summary-payable'
 			).textContent =
 				payableText;
+            document.getElementById('club100-mobile-payable').textContent = payableText;
+            document.getElementById('club100-mobile-duration').textContent = durations[pricing.durationMonths] || '';
+            syncSubmit();
 
 		};
 
@@ -898,8 +899,25 @@ document.addEventListener('DOMContentLoaded', function () {
 		);
 
 
-	updateSelection();
-
+    radios.forEach(r => {r.disabled = true; r.closest('label').style.display = 'none';});
+    syncSubmit();
+    try {
+        const response = await fetch(erpBaseUrl + '/api/method/club100_core.api.program_catalogue.website_catalogue', {credentials:'omit', cache:'no-store'});
+        if (!response.ok) throw Error('Catalogue unavailable');
+        const {message} = await response.json();
+        if (!message || message.version !== 1 || message.channel !== 'website' || message.currency !== 'INR' || !Array.isArray(message.offerings)) throw Error('Invalid catalogue');
+        offerings = message.offerings.filter(o => o.published === true && o.program && o.plan && Array.isArray(o.offers));
+        options(programChoice, Array.from(new Map(offerings.map(o => [o.program.code,o.program])).values()), programKey);
+        catalogueState = 'ready';
+        renderPlans(planKey);
+        programChoice.addEventListener('change', () => renderPlans(''));
+        planChoice.addEventListener('change', renderSelection);
+    } catch (_) {
+        catalogueState = 'error';
+        syncSubmit();
+        status.textContent = 'Membership pricing is temporarily unavailable. Please refresh the page.';
+        return;
+    }
 
 	const form =
 		document.getElementById(
@@ -917,6 +935,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		function (event) {
 
 			event.preventDefault();
+            if (submit.disabled || !validDetails() || !Number.isFinite(getPricing().amountPayable)) return;
 
 
 			const name =
@@ -1138,7 +1157,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				!response.ok ||
 				!data ||
 				!data.message ||
-				!data.message.success
+				(!data.message.success && !(url === verifyPaymentEndpoint && data.message.do_not_retry_payment))
 			) {
 
 				throw new Error(
@@ -1209,10 +1228,9 @@ document.addEventListener('DOMContentLoaded', function () {
 						plan:
 							planKey,
 
-						duration_months:
-							String(
-								pricing.durationMonths
-							)
+                        duration_months: String(pricing.durationMonths),
+                        expected_monthly_equivalent: pricing.monthlyEquivalent.toFixed(2),
+                        expected_amount_payable: pricing.amountPayable.toFixed(2)
 					}
 				);
 
@@ -1224,6 +1242,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			 * update the review and require another explicit click.
 			 */
 			if (
+                enrollment.confirmation_required === true ||
 				Number(
 					enrollment.monthly_equivalent
 				) !==
@@ -1234,6 +1253,7 @@ document.addEventListener('DOMContentLoaded', function () {
 					pricing.amountPayable
 			) {
 
+                if (!Number.isFinite(Number(enrollment.monthly_equivalent)) || Number(enrollment.monthly_equivalent) <= 0 || !Number.isFinite(Number(enrollment.amount_payable)) || Number(enrollment.amount_payable) <= 0) throw new Error('Invalid updated quotation.');
 				selectedPlan.pricing[
 					pricing.durationMonths
 				] =
@@ -1242,7 +1262,16 @@ document.addEventListener('DOMContentLoaded', function () {
 					);
 
 
-				updateSelection();
+				selectedPlan.totals[pricing.durationMonths] = Number(enrollment.amount_payable);
+                const m = pricing.durationMonths;
+                document.querySelector(`[data-duration-monthly="${m}"]`).textContent = formatRupees(selectedPlan.pricing[m]);
+                document.querySelector(`[data-duration-payable="${m}"]`).textContent = formatRupees(selectedPlan.totals[m]);
+                for (const radio of radios) {
+                    const d = Number(radio.value), saving = document.querySelector(`[data-duration-saving="${d}"]`);
+                    const saved = selectedPlan.totals[1] * d - selectedPlan.totals[d];
+                    if (saving) saving.textContent = saved > 0 ? 'Save ' + formatRupees(saved) + ' vs monthly' : '';
+                }
+                updateSelection();
 
 
 				document.getElementById(
@@ -1266,7 +1295,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 				showPaymentStatus(
-					'Pricing was refreshed from Club100 ERP. Please review the updated amount and click Continue to Payment again.',
+					enrollment.reused ? 'An unfinished checkout has a different saved price. Please review that amount before continuing. No new payment was initiated.' : 'Your membership price has changed. Please review the updated amount and click Continue to Payment again. No new payment was initiated.',
 					'warning'
 				);
 
@@ -1276,6 +1305,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 
 
+            if (!enrollment.enrollment) throw new Error('Enrollment was not created.');
 			document.getElementById(
 				'club100-enrollment-id'
 			).value =
@@ -1309,6 +1339,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				getPricing();
 
 
+			let paymentReceived = false;
 			const options = {
 
 				key:
@@ -1368,6 +1399,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 					ondismiss:
 						function () {
+                            if (paymentReceived) return;
 
 							paymentButton.disabled =
 								false;
@@ -1388,6 +1420,8 @@ document.addEventListener('DOMContentLoaded', function () {
 					async function (
 						response
 					) {
+                            paymentReceived = true;
+                            if (editDetailsButton) editDetailsButton.hidden = true;
 
 						paymentButton.disabled =
 							true;
@@ -1426,6 +1460,11 @@ document.addEventListener('DOMContentLoaded', function () {
 							paymentButton.disabled =
 								true;
 
+                            if (verified.do_not_retry_payment || verified.manual_review) {
+                                paymentButton.textContent = 'Payment Under Review';
+                                showPaymentStatus('Payment received. Your enrollment ' + enrollment.enrollment + ' is awaiting reconciliation. Do not pay again. Please contact Club100.', 'warning');
+                                return;
+                            }
 							paymentButton.textContent =
 								'Payment Completed';
 
@@ -1462,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', function () {
 							showPaymentStatus(
 								'Payment successful. Enrollment ' +
 									verified.enrollment +
-									' is active.',
+									(verified.training_onboarding_status === 'Pending' ? ' is paid and awaiting training onboarding.' : ' is confirmed.'),
 								'success'
 							);
 
@@ -1480,15 +1519,12 @@ document.addEventListener('DOMContentLoaded', function () {
 							);
 
 
-							paymentButton.disabled =
-								false;
-
-							paymentButton.textContent =
-								'Verify Payment Again';
+							paymentButton.disabled = true;
+                            paymentButton.textContent = 'Payment Verification Pending';
 
 
 							showPaymentStatus(
-								'Payment was received, but Club100 could not verify it yet. Please do not make another payment. Try verification again or contact Club100.',
+								'Payment was received, but Club100 could not verify it yet. Please do not make another payment. Please contact Club100 with enrollment ' + enrollment.enrollment + '.',
 								'error'
 							);
 
@@ -1510,6 +1546,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				function (
 					response
 				) {
+                    if (paymentReceived) return;
 
 					paymentButton.disabled =
 						false;
@@ -1551,6 +1588,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			paymentButton.textContent =
 				'Preparing Payment...';
+            editDetailsButton.disabled = true;
 
 			paymentStatus.hidden =
 				true;
@@ -1624,7 +1662,9 @@ document.addEventListener('DOMContentLoaded', function () {
 					'error'
 				);
 
-			}
+			} finally {
+                editDetailsButton.disabled = false;
+            }
 
 		}
 	);
