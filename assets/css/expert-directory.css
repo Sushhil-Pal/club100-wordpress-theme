@@ -1,0 +1,14 @@
+/* Expert cards only; detail-page pricing and other storefronts are unchanged. */
+.c100-expert-grid .c100-directory-content { gap: 8px; }
+.c100-expert-grid .c100-directory-content h2,
+.c100-expert-grid .c100-directory-content h3 { font-size: 18px; line-height: 1.35; }
+.c100-expert-grid .c100-expert-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; color: #123650; line-height: 1.25; }
+.c100-expert-grid .c100-expert-price strong { font-size: 24px; font-weight: 700; }
+.c100-expert-grid .c100-expert-price span { font-size: 13px; font-weight: 400; color: #60788d; }
+.c100-expert-grid .c100-expert-meta { font-size: 13px; color: #60788d; line-height: 1.4; }
+.c100-expert-grid .c100-directory-cta { margin-top: auto; }
+@media (max-width: 800px) {
+ .c100-expert-grid .c100-directory-content h2,
+ .c100-expert-grid .c100-directory-content h3 { font-size: 16px; }
+ .c100-expert-grid .c100-expert-price strong { font-size: 22px; }
+}
