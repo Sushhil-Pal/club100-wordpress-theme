@@ -40,6 +40,10 @@ function c100_program_image($page) {
     if (!is_file(get_template_directory().$relative)) return '';
     return '<img class="c100-directory-image" src="'.esc_url(get_template_directory_uri().$relative).'" width="720" height="480" loading="lazy" decoding="async" alt="">';
 }
+function c100_erp_program_attr($id) {
+    $code = trim((string)get_post_meta($id, 'c100_erp_program_code', true));
+    return $code === '' ? '' : ' data-c100-erp-program="'.esc_attr($code).'"';
+}
 function c100_program_cards($women=false, $heading='h2') {
     $pages = c100_specialised_pages($women);
     if ($women) {
@@ -59,7 +63,7 @@ function c100_program_cards($women=false, $heading='h2') {
     foreach ($pages as $page) {
         $desc = get_post_meta($page->ID,'c100_program_summary',true);
         $image = c100_program_image($page);
-        $out .= '<a class="c100-directory-card c100-visual-card" href="'.esc_url(get_permalink($page)).'">'.($image ?: '<div class="c100-directory-placeholder" aria-hidden="true">Club100</div>').'<div class="c100-directory-content"><p class="c100-program-status">Upcoming program</p><'.$heading.'>'.esc_html($page->post_title).'</'.$heading.'><p class="c100-directory-description">'.esc_html($desc ?: 'Explore this specialised program.').'</p><span class="c100-directory-cta">Explore program &rarr;</span></div></a>';
+        $out .= '<a class="c100-directory-card c100-visual-card"'.c100_erp_program_attr($page->ID).' href="'.esc_url(get_permalink($page)).'">'.($image ?: '<div class="c100-directory-placeholder" aria-hidden="true">Club100</div>').'<div class="c100-directory-content"><p class="c100-program-status">Upcoming program</p><'.$heading.'>'.esc_html($page->post_title).'</'.$heading.'><p class="c100-directory-description">'.esc_html($desc ?: 'Explore this specialised program.').'</p><span class="c100-directory-cta">Explore program &rarr;</span></div></a>';
     }
     if (!$pages) $out .= '<p>Specialised programs are being prepared. Please check back for updates.</p>';
     return $out.'</div>';
@@ -86,14 +90,14 @@ function c100_program_detail() {
     $others = array_filter($related, function($page) use ($women) { return get_post_meta($page->ID,'c100_womens_care',true) !== $women; });
     $related = array_slice(array_merge($preferred,$others),0,3);
     ob_start(); ?>
-    <div class="c100-product-detail">
+    <div class="c100-product-detail"<?php echo c100_erp_program_attr($id); ?> >
       <nav class="c100-product-breadcrumb" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true"> / </span><a href="<?php echo esc_url(get_permalink($parent)); ?>">Specialised Programs</a><span aria-hidden="true"> / </span><span aria-current="page"><?php echo esc_html(get_the_title($id)); ?></span></nav>
       <section class="c100-product-hero">
         <div class="c100-product-media"><?php echo $image ?: '<div class="c100-directory-placeholder" aria-hidden="true">Club100</div>'; ?></div>
         <div class="c100-product-info"><p class="club100-eyebrow">CLUB100 SPECIALISED PROGRAMS</p><h1><?php echo esc_html(get_the_title($id)); ?></h1><p class="c100-program-status">Coming soon</p>
           <?php if ($summary): ?><p class="c100-product-summary"><?php echo esc_html($summary); ?></p><?php endif; ?>
           <ul class="c100-product-facts"><li>Online — from your home</li><li>Planned expert guidance</li><li>Schedule and duration to be announced</li></ul>
-          <div class="c100-product-availability"><h2>Program availability</h2><p>Expert details, schedule, duration and pricing will be announced before enrolment opens. Online booking is not yet available.</p><a class="c100-directory-button" href="<?php echo esc_url(get_permalink($parent)); ?>">Explore All Specialised Programs</a></div>
+          <div class="c100-product-availability" aria-live="polite" data-join-url="<?php echo esc_url(home_url('/join/')); ?>" data-session-facts="<?php echo esc_attr((string)get_post_meta($id, 'c100_program_session_facts', true)); ?>"><h2>Program availability</h2><p>Expert details, schedule, duration and pricing will be announced before enrolment opens. Online booking is not yet available.</p><a class="c100-directory-button" href="<?php echo esc_url(get_permalink($parent)); ?>">Explore All Specialised Programs</a></div>
         </div>
       </section>
       <?php if ($topics || $audience || $note): ?><section class="c100-product-body">
@@ -102,7 +106,7 @@ function c100_program_detail() {
         <?php if ($note): ?><aside class="c100-program-note"><h2>Important Information</h2><p><?php echo esc_html($note); ?></p></aside><?php endif; ?>
       </section><?php endif; ?>
       <?php if ($related): ?><section class="c100-product-related"><h2>Explore Other Specialised Programs</h2><div class="c100-directory-grid c100-visual-directory">
-        <?php foreach ($related as $page): ?><a class="c100-directory-card c100-visual-card" href="<?php echo esc_url(get_permalink($page)); ?>"><?php echo c100_program_image($page) ?: '<div class="c100-directory-placeholder" aria-hidden="true">Club100</div>'; ?><div class="c100-directory-content"><p class="c100-program-status">Upcoming program</p><h3><?php echo esc_html($page->post_title); ?></h3><p class="c100-directory-description"><?php echo esc_html(get_post_meta($page->ID,'c100_program_summary',true)); ?></p><span class="c100-directory-cta">Explore program &rarr;</span></div></a><?php endforeach; ?>
+        <?php foreach ($related as $page): ?><a class="c100-directory-card c100-visual-card"<?php echo c100_erp_program_attr($page->ID); ?> href="<?php echo esc_url(get_permalink($page)); ?>"><?php echo c100_program_image($page) ?: '<div class="c100-directory-placeholder" aria-hidden="true">Club100</div>'; ?><div class="c100-directory-content"><p class="c100-program-status">Upcoming program</p><h3><?php echo esc_html($page->post_title); ?></h3><p class="c100-directory-description"><?php echo esc_html(get_post_meta($page->ID,'c100_program_summary',true)); ?></p><span class="c100-directory-cta">Explore program &rarr;</span></div></a><?php endforeach; ?>
       </div></section><?php endif; ?>
     </div>
     <?php return ob_get_clean();

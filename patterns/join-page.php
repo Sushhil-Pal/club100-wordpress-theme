@@ -39,7 +39,7 @@
 				>
 
 					<div class="club100-join-field club100-choice-field">
-                        <div class="club100-choice-row"><label for="club100-program-choice">Fitness Program</label><button type="button" class="club100-change-choice" id="club100-program-change" aria-controls="club100-program-choice" hidden>Change</button></div>
+                        <div class="club100-choice-row"><label for="club100-program-choice">Program</label><button type="button" class="club100-change-choice" id="club100-program-change" aria-controls="club100-program-choice" hidden>Change</button></div>
                         <strong class="club100-chosen-value" id="club100-program-chosen" hidden></strong>
                         <select id="club100-program-choice" disabled></select>
                     </div>
